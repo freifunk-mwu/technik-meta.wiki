@@ -11,7 +11,7 @@ Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Maschinen betrieb
 * Privater Server **Lotuswurzel**
   * Verantwortlich: Kokel
 
-* Privater Server **[Hinterschinken](Hinterschinken)**
+* Privater Server **[Hinterschinken](Infrastruktur/Hinterschinken)**
   * Verantwortlich: Spky
 
 * Privater Server **Spinat**
