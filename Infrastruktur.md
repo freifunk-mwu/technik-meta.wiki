@@ -1,6 +1,10 @@
-#Infrastruktur
+Infrastruktur
+=============
 
 Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Maschinen betrieben:
+
+Freifunk Gateways
+-----------------
 
 * Server vom Freifunk Mainz e.V. **Hartwurstsuppe**
   * Verantwortlich: Roy Kabel (todo!)
@@ -16,3 +20,10 @@ Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Maschinen betrieb
 
 * Privater Server **Spinat**
   * Verantwortlich: Ungenannter
+
+
+DNS Master
+----------
+
+* Privater Server **Linse**
+  * Verantwortlich: Kokel
