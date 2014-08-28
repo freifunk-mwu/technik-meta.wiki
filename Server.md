@@ -1,7 +1,7 @@
-Infrastruktur
-=============
+Server
+======
 
-Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Maschinen betrieben:
+Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Servern betrieben:
 
 Freifunk Gateways
 -----------------
@@ -15,12 +15,11 @@ Freifunk Gateways
 * Privater Server **Lotuswurzel**
   * Verantwortlich: Kokel
 
-* Privater Server **[Hinterschinken](Infrastruktur/Hinterschinken)**
+* Privater Server **Hinterschinken**
   * Verantwortlich: Spky
 
 * Privater Server **Spinat**
   * Verantwortlich: Ungenannter
-
 
 DNS Master
 ----------
