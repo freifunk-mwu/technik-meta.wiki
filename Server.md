@@ -15,7 +15,7 @@ Freifunk Gateways
 * Privater Server **Lotuswurzel**
   * Verantwortlich: Kokel
 
-* Privater Server **[Hinterschinken](Server/Hinterschinken.md)**
+* Privater Server **[Hinterschinken](Server/Hinterschinken)**
   * Verantwortlich: Spky
 
 * Privater Server **Spinat**
