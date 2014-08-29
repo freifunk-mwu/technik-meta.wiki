@@ -30,6 +30,21 @@ Privates Prefix: (02:00:) + IPv4-Adresse in hexadezimal.
 
 Wer zu faul zum rechnen ist, darf auch gerne den [IP2MAC-Konverter](http://www.freifunk-mainz.de/mac.html) nutzen.
 
+
+# Next Node Adressen
+Die Next Node Adressen sind dafür da, um sich im Fehler- oder Troublehootingfall mit einem Freifunk Knoten zu verbinden.
+
+Diese Adressen sind auf jedem Knoten gleich. Der Freifunker muss sich nur diese Adresse(n) merken und seine Netzwerkkarte für ein Subnetz konfigurieren, in dem diese Adresse(n) liegt.
+
+Wir nutzen dazu die jeweils niedrigsten Adressen
+
+* Mainz:
+    * IPv4: **10.37.0.1**
+    * IPv6: **fd37:b4dc:4b1e::1**
+* Wiesbaden:
+    * IPv4: **10.56.0.1**
+    * IPv6: **fd56:b4dc:4b1e::1**
+
 # Netzplan IPv6
 
 Wir nutzen das [IPv6 ULA Prefix](http://de.wikipedia.org/wiki/IPv6#Unique_Local_Unicast) **fdXX:b4dc:4b1e::/48**
@@ -47,3 +62,4 @@ Range-Prefix + IPv4 Adresse in hexadezimal aka. Range-Prefix + MAC-Adresse (mit 
 * Beispiele (für Mainz):
   * gate02 -> fd37:b4dc:4b1e::0a25:fe02/64
   * gate05 -> fd37:b4dc:4b1e::0a25:fe05/64
+   
