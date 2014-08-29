@@ -24,5 +24,5 @@ Freifunk Gateways
 DNS Master
 ----------
 
-* Privater Server **Linse**
+* Privater Server **[Linse](Server/Linse.md)**
   * Verantwortlich: Kokel
