@@ -1,0 +1,49 @@
+# Netzplan IPv4
+
+10.x.0.0/16 wird nicht komplett genutzt, um in Zukunft noch was auf Halde zu haben. Wachsen ist immer einfacher als schrumpfen.
+
+Wir nutzen von diesem Netz erstmal das untere Viertel: **10.X.0.0/18**
+
+| Netz | (bis) | Verwendung | verteilt durch | status |
+|------|-------|------------|----------------|--------|
+|10.X.0.0/24|10.X.0.255|Gateways|fix|in Betrieb|
+|10.X.0.1/24|10.X.1.255|-|-|frei|
+|10.X.0.2/24|10.X.2.255|-|-|frei|
+|10.X.0.3/24|10.X.3.255|-|-|frei|
+|10.X.4.0/22|10.X.7.255|User Services|fix|in Betrieb|
+|10.X.8.0/22|10.X.15.255|-|-|frei|
+|10.X.16.0/20|10.X.31.255|Client DHCP-Range|Lotuswurzel|in Betrieb|
+|10.X.32.0/20|10.X.47.255|Client DHCP-Range|Spinat|in Betrieb|
+|10.X.48.0/20|10.X.63.254|Client DHCP-Range|Hinterschinken|in Betrieb|
+
+
+# MAC Adressen
+
+MAC-Adressen für Gateways werden aus der IPv4 Adresse errechnet:
+
+Privates Prefix: (02:00:) + IPv4-Adresse in hexadezimal.
+
+* Beispiele (für Mainz):
+  * 10.37.0.1 -> 02:00:0a:25:00:01
+  * 10.37.23.42 -> 02:00:0a:25:17:2a
+  * 10.37.254.2 -> 02:00:0a:25:fe:02
+
+Wer zu faul zum rechnen ist, darf auch gerne den [IP2MAC-Konverter](http://www.freifunk-mainz.de/mac.html) nutzen.
+
+# Netzplan IPv6
+
+Wir nutzen das [IPv6 ULA Prefix](http://de.wikipedia.org/wiki/IPv6#Unique_Local_Unicast) **fdXX:b4dc:4b1e::/48**
+
+Dieses ist bei [SixXS](https://www.sixxs.net/) an zentraler Stelle registriert, siehe [fd37:b4dc:4b1e::/48](https://www.sixxs.net/tools/whois/?fd37:b4dc:4b1e::/48) oder [fd56:b4dc:4b1e::/48](https://www.sixxs.net/tools/whois/?fd56:b4dc:4b1e::/48)
+
+IPv6 Subnetze haben immer eine Prefix-Länge von 64 Bit. Durch das /48 Subnetz stehen uns also 2^16 = 65536 /64 IPv6 Subnetze zur Verfügung.
+
+Fürs erste wird allein dieses IPv6 Subnetz verwendet: **fdXX:b4dc:4b1e:0000::/64** (abgekürzt: **fdXX:b4dc:4b1e::/64**, siehe [Adress Notation](http://de.wikipedia.org/wiki/IPv6#Adressnotation))
+
+Die statischen IPv6 Adressen der Gateways setzen sich wie folgt zusammen:
+
+Range-Prefix + IPv4 Adresse in hexadezimal aka. Range-Prefix + MAC-Adresse (mit entsprechend verschobenen Doppelpunkten).
+
+* Beispiele (für Mainz):
+  * gate02 -> fd37:b4dc:4b1e::0a25:fe02/64
+  * gate05 -> fd37:b4dc:4b1e::0a25:fe05/64
