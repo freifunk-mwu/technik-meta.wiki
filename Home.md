@@ -1,6 +1,6 @@
-Willkommen im Technikwiki.
+Willkommen im Technik Wiki.
 
-Hier werden Wissen und Dokumentation gesammelt, die nicht ins Ticketsystem passen.
+Hier werden Wissen und Dokumentation rund die technische Freifunk Infrastruktur gesammelt.
 
 [Server](Server)
 

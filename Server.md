@@ -23,7 +23,7 @@ Privater Server - Verantwortlich: Spky
     * 2001:41d0:2:3b44::1
     * ns3095578.ip-94-23-58.eu
     * ssh port 23
-* Domains:
+* Hostname:
     * [hinterschinken.freifunk-wiesbaden.de](http://hinterschinken.freifunk-wiesbaden.de/)
 * fastd:
     * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
@@ -36,7 +36,7 @@ Privater Server - Verantwortlich: Ungenannter
 * Extern:
     *
     * ssh port 10001
-* Domains:
+* Hostname:
     * [spinat.freifunk-wiesbaden.de](http://spinat.freifunk-wiesbaden.de/)
 * fastd:
     * 10.37.0.7 - fd37:b4dc:4b1e::a25:7 port 10037
@@ -46,9 +46,12 @@ Privater Server - Verantwortlich: Ungenannter
 Privater Server - Verantwortlich: Kokel
 
 * Extern:
-    *
-* Domains:
-    *
+    * 176.9.204.70
+        * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
+    * 2a01:4f8:150:8570::2
+        * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
+* Hostname:
+    * [lotuswurzel.freifunk-wiesbaden.de](http://lotuswurzel.freifunk-wiesbaden.de/)
 * fastd:
     * 10.37.0.23 - fd37:b4dc:4b1e::a25:17 port 10037
     * 10.56.0.23 - fd56:b4dc:4b1e::a38:17 port 10056
@@ -60,11 +63,11 @@ Privater Server - Verantwortlich: Kokel
 
 * Extern:
     * 176.9.211.141
-        * Reverse-DNS: linse.freifunk-mainz.de
+        * Reverse-DNS: linse.freifunk-wiesbaden.de
     * 2a01:4f8:150:8541::b4dc:4b1e
-        * Reverse-DNS: linse.freifunk-mainz.de
-* Domains:
-    * linse.freifunk-mainz.de
+        * Reverse-DNS: linse.freifunk-wiesbaden.de
+* Hostname:
+    * linse.freifunk-wiesbaden.de
 * verwaltet Domains für:
     * freifunk-mainz.de
     * freifunk-wiesbaden.de
@@ -89,7 +92,7 @@ Privater Server - Verantwortlich: Moritz
 
 Momentan das Haupt Gateway für Mainz.
 
-* Domains:
+* Hostname:
     * [gate2.freifunk-mainz.de](http://gate2.freifunk-mainz.de/)
 
 ### *Gate??* - Mettigel
