@@ -10,6 +10,12 @@ Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
 
 Bestellt, bereit, noch nicht installiert.
 
+* Hardware:
+    * Root-Server Eco XS
+    * 2x CPU 1.5 GHz AMD - 2GB Ram
+    * 100Mbit/s - ca. 5TB/Monat frei
+    * 2x 80GB
+
 ### *Gate??* - Popcorn
 Server vom CCCMZ e.V. für Wiesbaden - Verantwortlich: Roy Kabel (todo!)
 
@@ -30,7 +36,7 @@ Privater Server - Verantwortlich: Spky
     * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
 * Hardware:
     * Intel x86 Atom in Roubaix (Frankreich)
-    * 1x CPU 1.8 GHz - 2GB Ram
+    * 2x CPU 1.8 GHz - 2GB Ram
     * 100Mbit/s - ca. 5TB/Monat frei
 
 ### *Gate07* - Spinat
@@ -105,6 +111,9 @@ Momentan das Haupt Gateway für Mainz.
 
 * Hostname:
     * [gate2.freifunk-mainz.de](http://gate2.freifunk-mainz.de/)
+* Hardware:
+    * KVM-Instanz auf VM auf ?? (Hetzner) in ?
+    * 6x CPU 2.6 Ghz - 1.5 GB Ram
 
 ### *Gate??* - Mettigel
 Privater Server - Verantwortlich: Sebastian
