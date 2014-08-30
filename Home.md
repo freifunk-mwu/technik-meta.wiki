@@ -1,6 +1,6 @@
 Willkommen im Technik Wiki.
 
-Hier werden Wissen und Dokumentation rund die technische Freifunk Infrastruktur gesammelt.
+Hier werden Wissen und Dokumentation rund um die technische Freifunk Infrastruktur gesammelt.
 
 [Server](Server)
 
