@@ -28,7 +28,10 @@ Privater Server - Verantwortlich: Spky
 * fastd:
     * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
     * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
-
+* Hardware:
+    * Intel x86 Atom in Roubaix (Frankreich)
+    * 1x CPU 1.8 GHz - 2GB Ram
+    * 100Mbit/s - ca. 5TB/Monat frei
 
 ### *Gate07* - Spinat
 Privater Server - Verantwortlich: Ungenannter
@@ -41,6 +44,9 @@ Privater Server - Verantwortlich: Ungenannter
 * fastd:
     * 10.37.0.7 - fd37:b4dc:4b1e::a25:7 port 10037
     * 10.56.0.7 - fd56:b4dc:4b1e::a38:7 port 10056
+* Hardware:
+    * KVM-Instanz zuhause bei Ungenannter
+    * 0.00001Mbit/s ;)
 
 ### *Gate23* - Lotuswurzel
 Privater Server - Verantwortlich: Kokel
@@ -55,6 +61,11 @@ Privater Server - Verantwortlich: Kokel
 * fastd:
     * 10.37.0.23 - fd37:b4dc:4b1e::a25:17 port 10037
     * 10.56.0.23 - fd56:b4dc:4b1e::a38:17 port 10056
+* Hardware:
+    * KVM-Instanz auf VM auf EX4 (Hetzner) in Nürnberg
+    * 2x CPU - 1GB Ram
+    * 1000Mbit/s - 20TB ausgehender Traffic/Monat
+      * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
 ##Weitere Server
 
