@@ -27,3 +27,13 @@ Gegenprobe ( = Datenflüsse die wir auf keinen Fall wollen):
 * 3 nicht-> 2
 * 4 nicht-> 2,4,5
 * 5 nicht-> 1,2,4,5
+
+## Tabelle
+
+|                 | itself 1 | extern 2 | bridges 3 | intercity 4 | exitvpn 5 |
+| --------------- | -------- | -------- | --------- | ----------- | --------- |
+| **itself**    1 | >        | >        | >         | >           | x         |
+| **extern**    2 | >        | x        | x         | x           | x         |
+| **bridges**   3 | >        | x        | >         | >           | >         |
+| **intercity** 4 | >        | x        | >         | x           | x         |
+| **exitvpn**   5 | x        | x        | >         | x           | x         |

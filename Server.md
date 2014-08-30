@@ -28,13 +28,13 @@ Privater Server - Verantwortlich: Spky
 * fastd:
     * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
     * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
-    
+
 
 ### *Gate07* - Spinat
 Privater Server - Verantwortlich: Ungenannter
 
 * Extern:
-    *     
+    *
     * ssh port 10001
 * Domains:
     * [spinat.freifunk-wiesbaden.de](http://spinat.freifunk-wiesbaden.de/)
@@ -46,9 +46,9 @@ Privater Server - Verantwortlich: Ungenannter
 Privater Server - Verantwortlich: Kokel
 
 * Extern:
-    * 
+    *
 * Domains:
-    * 
+    *
 * fastd:
     * 10.37.0.23 - fd37:b4dc:4b1e::a25:17 port 10037
     * 10.56.0.23 - fd56:b4dc:4b1e::a38:17 port 10056

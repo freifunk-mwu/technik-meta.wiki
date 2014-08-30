@@ -69,5 +69,5 @@ Range-Prefix + IPv4 Adresse in hexadezimal aka. Range-Prefix + MAC-Adresse (mit 
 * Beispiele (für Wiesbaden, abgekürzt):
   * gate02 -> fd56:b4dc:4b1e::a38:2/64
   * gate23 -> fd56:b4dc:4b1e::a38:17/64
-   
-   
+
+
