@@ -27,6 +27,10 @@ Privates Prefix: (02:00:) + IPv4-Adresse in hexadezimal.
   * 10.37.0.1 -> 02:00:0a:25:00:01
   * 10.37.23.42 -> 02:00:0a:25:17:2a
   * 10.37.254.2 -> 02:00:0a:25:fe:02
+* Beispiele (für Wiesbaden):
+  * 10.56.0.1 -> 02:00:0a:38:00:01
+  * 10.56.23.42 -> 02:00:0a:38:17:2a
+  * 10.56.254.2 -> 02:00:0a:38:fe:02
 
 Wer zu faul zum rechnen ist, darf auch gerne den [IP2MAC-Konverter](http://www.freifunk-mainz.de/mac.html) nutzen.
 
@@ -60,6 +64,10 @@ Die statischen IPv6 Adressen der Gateways setzen sich wie folgt zusammen:
 Range-Prefix + IPv4 Adresse in hexadezimal aka. Range-Prefix + MAC-Adresse (mit entsprechend verschobenen Doppelpunkten).
 
 * Beispiele (für Mainz):
-  * gate02 -> fd37:b4dc:4b1e::0a25:fe02/64
-  * gate05 -> fd37:b4dc:4b1e::0a25:fe05/64
+  * gate02 -> fd37:b4dc:4b1e::0a25:0002/64
+  * gate05 -> fd37:b4dc:4b1e::0a25:0005/64
+* Beispiele (für Wiesbaden, abgekürzt):
+  * gate02 -> fd56:b4dc:4b1e::a38:2/64
+  * gate23 -> fd56:b4dc:4b1e::a38:17/64
+   
    
