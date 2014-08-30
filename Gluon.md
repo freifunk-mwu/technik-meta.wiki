@@ -40,4 +40,4 @@ Wie man ein Gateway aufsetzt wird in diesem Repo hier unter [/gluon_gateway_doku
 
 Wie kommen wir zu Gluon (grob)
 
-![Gluon Milestones](https://wiki.freifunk-mainz.de/wiki/images/d/df/Gluon-Milestones.svg)
+![Gluon Milestones](http://wiki.freifunk-mainz.de/wiki/images/d/df/Gluon-Milestones.svg)
