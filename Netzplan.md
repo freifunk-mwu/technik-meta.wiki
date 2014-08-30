@@ -1,20 +1,40 @@
-# Netzplan IPv4
+# Netzplan
 
-10.x.0.0/16 wird nicht komplett genutzt, um in Zukunft noch was auf Halde zu haben. Wachsen ist immer einfacher als schrumpfen.
+Freifunk Mainz & Freifunk Wiesbaden sind TCP/IP-basierte Netzwerke. Deshalb haben die beteiligten Computer (Clientes, Gates und die Knoten) jeweils IP-Adressen, die eindeutig sein müssen.
+
+Wird (z. B. aus Versehen) eine Adresse mehrfach verwendet, so führt das zu Problemen im Betrieb.
+
+Andererseits müssen alle Adressen im *Freifunk Mainz* oder *Freifunk Wiesbaden* zum dem selben Adressbereich, sowie zum selben Netz gehören.
+
+
+# IPv4
+
+Wir haben folgende Bereiche zugewiesen bekommen:
+
+* Mainz:
+    * **10.37.0.0/16**
+* Wiesbaden:
+    * **10.56.0.0/16**
+
+Datenpakete aus diesen Adressbereichen werden innerhalb des Freifunks vermittelt, im großen weiten Internet aber nicht geroutet. (Hintergrundinformationen dazu gibt es [hier](http://de.wikipedia.org/wiki/Private_IP-Adresse#Adressbereiche).)
+
+Unser großes 10.X.0.0/16 (mit 65536 Adressen) teilen wir uns ein wenig ein:
+
+10.X.0.0/16 wird nicht komplett genutzt, um in Zukunft noch was auf Halde zu haben. Wachsen ist immer einfacher als schrumpfen.
 
 Wir nutzen von diesem Netz erstmal das untere Viertel: **10.X.0.0/18**
 
-| Netz | (bis) | Verwendung | verteilt durch | status |
-|------|-------|------------|----------------|--------|
-|10.X.0.0/24|10.X.0.255|Gateways|fix|in Betrieb|
-|10.X.1.0/24|10.X.1.255|-|-|frei|
-|10.X.2.0/24|10.X.2.255|-|-|frei|
-|10.X.3.0/24|10.X.3.255|-|-|frei|
-|10.X.4.0/22|10.X.7.255|User Services|fix|in Betrieb|
-|10.X.8.0/22|10.X.15.255|-|-|frei|
-|10.X.16.0/20|10.X.31.255|Client DHCP-Range|Lotuswurzel|in Betrieb|
-|10.X.32.0/20|10.X.47.255|Client DHCP-Range|Spinat|in Betrieb|
-|10.X.48.0/20|10.X.63.254|Client DHCP-Range|Hinterschinken|in Betrieb|
+| Netz         | (bis)       |  Verwendung       | verteilt durch | status     |
+| ------------ | ----------- | ----------------- | -------------- | ---------- |
+| 10.X.0.0/24  | 10.X.0.255  | Gateways          | fix            | in Betrieb |
+| 10.X.1.0/24  | 10.X.1.255  | -                 | -              | frei       |
+| 10.X.2.0/24  | 10.X.2.255  | -                 | -              | frei       |
+| 10.X.3.0/24  | 10.X.3.255  | -                 | -              | frei       |
+| 10.X.4.0/22  | 10.X.7.255  | User Services     | fix            | in Betrieb |
+| 10.X.8.0/22  | 10.X.15.255 | -                 | -              | frei       |
+| 10.X.16.0/20 | 10.X.31.255 | Client DHCP-Range | Lotuswurzel    | in Betrieb |
+| 10.X.32.0/20 | 10.X.47.255 | Client DHCP-Range | Spinat         | in Betrieb |
+| 10.X.48.0/20 | 10.X.63.254 | Client DHCP-Range | Hinterschinken | in Betrieb |
 
 
 # MAC Adressen
@@ -49,7 +69,7 @@ Wir nutzen dazu die jeweils niedrigsten Adressen
     * IPv4: **10.56.0.1**
     * IPv6: **fd56:b4dc:4b1e::1**
 
-# Netzplan IPv6
+# IPv6
 
 Wir nutzen das [IPv6 ULA Prefix](http://de.wikipedia.org/wiki/IPv6#Unique_Local_Unicast) **fdXX:b4dc:4b1e::/48**
 
