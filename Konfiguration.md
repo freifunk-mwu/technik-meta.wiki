@@ -103,14 +103,14 @@ Falls du noch Ressourcen und Zeit über hast, dann wende dich vertrauensvoll an 
 
 # Konfiguration
 
-Die aktuelle Konfiguration der Gates ist jederzeit [auf github zu finden](https://github.com/freifunk-mbu/gateway-configs).
+Die aktuelle Konfiguration der Gates ist jederzeit [auf github zu finden](https://github.com/freifunk-mwu/gateway-configs).
 
 Grundsätzlich dienen bei der Konfiguration eines neuen Gate die bekannten Konfiguration der bestehenden Gates als Vorbilder. Trotzdem werden hier wichtige Punkte explizit beschrieben und zusammengefasst.
 
 
 # Installation
 
-Wie man ein Gateway aufsetzt wird in diesem Repo hier unter [/gluon_gateway_doku](https://github.com/freifunk-mbu/technik-meta/tree/master/gluon_gateway_doku) beschrieben.
+Wie man ein Gateway aufsetzt wird in diesem Repo hier unter [/gluon_gateway_doku](https://github.com/freifunk-mwu/technik-meta/tree/master/gluon_gateway_doku) beschrieben.
 
 Besser lesbar unter [gluon-gateway-doku.readthedocs.org](http://gluon-gateway-doku.readthedocs.org/de/latest/) (oder [gluon-gateway-doku.rtfd.org](http://gluon-gateway-doku.rtfd.org/de/latest/)).
 
