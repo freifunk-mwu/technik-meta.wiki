@@ -16,4 +16,62 @@ Im Beschreibungstext steht, man solle den erzeugten *öffentlichen Schlüssel* p
 * Mainz: ``keys (at) freifunk-mainz.de``
 * Wiesbaden: ``keys (at) freifunk-wiesbaden.de``
 
-Die Empfänger dieser Liste sind am Besten auch Mitglieder des [fastd-keys GitHub Teams](https://github.com/orgs/freifunk-mwu/teams/fastd-keys).
+Die Empfänger dieser Liste sind am Besten auch Mitglieder des [fastd-keys GitHub Teams](https://github.com/orgs/freifunk-mwu/teams/fastd-keys) - Mitglieder dieser Gruppe haben Schreibrechte auf die *peers* Repositories.
+
+Die neuen Keys von der Liste werden wie unten gezeigt lokal eingetragen, die Änderungen wie gewohnt gepusht.
+
+**Wichtig**: Damit der Nodebesitzer und die anderen Empfänger der Keys-Listen bescheid wissen muss nach dem Eintragen der Keys die Mail beantwortet werden.
+Den *Nodebesitzer* ins **To:**-Feld, ``keys@freifunk-...`` ins **CC:**.
+
+Mehrmals täglich kommt [FFctl](http://ffctl.readthedocs.org/) vorbei und synchronisiert die neuen Keys von GitHub auf die entsprechenden Gateways.
+
+### fastd-keys Format
+
+Ein **fastd**-key ist ein 64-Zeichen langer HEX-String:
+
+    0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+Damit der **fastd**-daemon den Schlüssel lesen kann, muss noch etwas Syntax drum rum:
+
+    key "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+Bei Start oder Neuladen des **fastd**-daemons wird das Config-File neu eingelesen.
+In diesem steht, **fastd** möge zusätzlich noch alle Dateien aus dem ``peers``-Ordner mit einlesen (== *peers-... .git* Repository).
+
+Somit ist es unerheblich wie viele Nodes pro Datei im ``peers``-Ordner hinterlegt sind.
+
+Wir gruppieren die Nodes nach Nutzern (weitere Gruppen sind ``backbone``, ``event`` und ``whatever``).
+
+(TODO: Sinnvolle Node-Gruppen ausdenken)
+
+Kommentare beginnen mit dem **#**-Zeichen.
+
+1. (Nick-)Name des Freifunkers
+2. Kontaktmöglichkeit (Achtung: Spamschutz, Datenschutz)
+3. kurze Beschreibung zum Freifunker
+4. Leerzeile
+5. Danach pro Node:
+    * ``key " ... "; # Node-Name``
+    * (Optional: Weitere Kommentarzeilen über die Node)
+    * Leerzeile     
+
+(TODO: Sinnvolle Kontaktmöglichkeit ausdenken)
+
+#### Beispiel
+
+Der bekannte, ehemalige Hobbyfunker *Roy Kabel* - jetzt Freifunker hat zum Beispiel drei Nodes:
+
+    # Roy Kabel
+    # roy (at) kabel.com
+    # bekannter, ehemaliger Hobbyfunker
+  
+    key "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"; # MyNode
+    # TL-WR1337xD
+    
+    key "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"; # TheNode
+    # TL-WDR2300
+    
+    key "abcdef01234567890123456789abcdefabcdef01234567890123456789abcdef"; # Mobile Node
+    # TL-MR2342
+    
+.
