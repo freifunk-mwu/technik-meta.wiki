@@ -16,4 +16,4 @@ Im Beschreibungstext steht, man solle den erzeugten *öffentlichen Schlüssel* p
 * Mainz: ``keys (at) freifunk-mainz.de``
 * Wiesbaden: ``keys (at) freifunk-wiesbaden.de``
 
-Die Empfänger dieser Liste sind am Besten auch Mitglieder des [fastd-keys GitHub Teams](../../teams/fastd-keys).
+Die Empfänger dieser Liste sind am Besten auch Mitglieder des [fastd-keys GitHub Teams](https://github.com/orgs/freifunk-mwu/teams/fastd-keys).

@@ -34,7 +34,7 @@ Gebaut wird mit [FFctl](http://ffctl.readthedocs.org/)
 
 Eine Übersicht was nötig ist, um ein Gateway für Gluon aufzusetzen findet man unter [Konfiguration](Konfiguration), laufende Systeme unter [Server](Server).
 
-Wie man ein Gateway aufsetzt wird in diesem Repo hier unter [/gluon_gateway_doku](https://github.com/freifunk-mwu/technik-meta/tree/master/gluon_gateway_doku) beschrieben.
+Wie man ein Gateway aufsetzt wird in diesem Repo hier unter [/gluon_gateway_doku/](../tree/master/gluon_gateway_doku) beschrieben.
 
 ## Gluon Migration
 
