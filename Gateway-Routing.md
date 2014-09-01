@@ -14,12 +14,12 @@ Konzeptionell können wir 5 verschiedene Datenquellen unterscheiden. Jede Datenq
 
 Unter Verwendung der obigen Nummern steht hier, welche Datenflüsse wir wollen:
 * 1 -> 1,2,3,4
-* 2 -> 1
+* 2 -> 1 - d
 * 3 -> 1,3,4,5
-* 4 -> 1,3 - x
-* 5 -> 3 - x
+* 4 -> 1,3 - u
+* 5 -> 3 - d
 
-"x" steht Ablehnung des Routings, wenn das Paket nicht für die vorgenannten Ziele bestimmt ist.
+Ein Buchstabe steht für die Ablehnung des Routings, wenn das Paket nicht für die vorgenannten Ziele bestimmt ist. Es gibt verschiedene Arten der Ablehnung:'a'=administrativly prohibited; 'u'=unreachable; 'd'=drop silently. 'x' bedeutet, Pakete können hier nicht ankommen, da sind entweder in 2 oder in 5 verschwunden sind.
 
 Gegenprobe ( = Datenflüsse die wir auf keinen Fall wollen):
 * 1 nicht-> 5
@@ -33,7 +33,7 @@ Gegenprobe ( = Datenflüsse die wir auf keinen Fall wollen):
 |                 | itself 1 | extern 2 | bridges 3 | intercity 4 | exitvpn 5 |
 | --------------- | -------- | -------- | --------- | ----------- | --------- |
 | **itself**    1 | >        | >        | >         | >           | x         |
-| **extern**    2 | >        | x        | x         | x           | x         |
+| **extern**    2 | >        | d        | d         | d           | d         |
 | **bridges**   3 | >        | x        | >         | >           | >         |
-| **intercity** 4 | >        | x        | >         | x           | x         |
-| **exitvpn**   5 | x        | x        | >         | x           | x         |
+| **intercity** 4 | >        | u        | >         | u           | u         |
+| **exitvpn**   5 | d        | d        | >         | d           | d         |
