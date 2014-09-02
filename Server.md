@@ -34,6 +34,8 @@ Privater Server - Verantwortlich: Spky
 * fastd:
     * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
     * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
+* icvpn:
+    * ic-mainz1.freifunk-mainz.de:10655 
 * Hardware:
     * Intel x86 Atom in Roubaix (Frankreich)
     * 2x CPU 1.8 GHz - 2GB Ram
@@ -50,6 +52,8 @@ Privater Server - Verantwortlich: Ungenannter
 * fastd:
     * 10.37.0.7 - fd37:b4dc:4b1e::a25:7 port 10037
     * 10.56.0.7 - fd56:b4dc:4b1e::a38:7 port 10056
+* icvpn:
+    * ic-mainz2.freifunk-mainz.de:10655
 * Hardware:
     * KVM-Instanz zuhause bei Ungenannter
     * 0.00001Mbit/s ;)
@@ -67,6 +71,8 @@ Privater Server - Verantwortlich: Kokel
 * fastd:
     * 10.37.0.23 - fd37:b4dc:4b1e::a25:17 port 10037
     * 10.56.0.23 - fd56:b4dc:4b1e::a38:17 port 10056
+* icvpn:
+    * ic-wiesbaden1.freifunk-wiesbaden.de:10655 
 * Hardware:
     * KVM-Instanz auf VM auf EX4 (Hetzner) in Nürnberg
     * 2x CPU - 1GB Ram
@@ -90,8 +96,6 @@ Privater Server - Verantwortlich: Kokel
     * freifunk-wiesbaden.de
     * ffmz.org
     * ffwi.org
-
-
 
 ### *Build-Server* - Pudding
 Privater Server - Verantwortlich: Spky (& Maesto)
