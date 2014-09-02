@@ -6,8 +6,8 @@ Damit die Nodes eine VPN-Verbindung aufbauen können, muss der *öffentliche* **
 
 Wir verwalten diese Keys in Git-Repositories:
 
-* Mainz: [peers-ffmz.git](../../peers-ffmz)
-* Wiesbaden: [peers-ffwi.git](../../peers-ffwi)
+* Mainz: [peers-ffmz.git](https://github.com/freifunk-mwu/peers-ffmz)
+* Wiesbaden: [peers-ffwi.git](https://github.com/freifunk-mwu/peers-ffwi)
 
 Bei der Installation der Gluon Node wird ein **fastd** *Schlüsselpaar* erzeugt.
 
@@ -38,7 +38,7 @@ Damit der **fastd**-daemon den Schlüssel lesen kann, muss noch etwas Syntax dru
 Bei Start oder Neuladen des **fastd**-daemons wird das Config-File neu eingelesen.
 In diesem steht, **fastd** möge zusätzlich noch alle Dateien aus dem ``peers``-Ordner mit einlesen (== *peers-... .git* Repository).
 
-Somit ist es unerheblich wie viele Nodes pro Datei im ``peers``-Ordner hinterlegt sind.
+Es ist unerheblich wie viele Nodes pro Datei im ``peers``-Ordner hinterlegt sind.
 
 Wir gruppieren die Nodes nach Nutzern (weitere Gruppen sind ``backbone``, ``event`` und ``whatever``).
 
