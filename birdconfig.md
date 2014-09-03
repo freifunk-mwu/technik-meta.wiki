@@ -5,12 +5,12 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
 
 ## bird IPv4:
 ***
-    router id 10.112.10.1;
+    router id 10.207.0.56;  # lotuswurzel = wiesbaden1
 
     table ffhh; # BGP Peerings
     table ibgp;
     table icvpn; # BGP Peerings (ICVPN)
-    table freifunk; # Kernel table 42 (Routing from Freifunk networks)
+    table freifunk; # Kernel table 560 (Routing from Freifunk networks)
 
     function is_freifunk_dn42() {
         return (net ~ [
@@ -30,7 +30,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     }
 
     function is_self_net() {
-        return (net ~ [10.112.0.0/16+]);
+        return (net ~ [10.56.0.0/16+]);
     }
 
     function is_self() {
