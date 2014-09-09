@@ -5,7 +5,8 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
 
 ## bird IPv4:
 ***
-    router id 10.207.0.56;  # lotuswurzel = wiesbaden1
+    #router id 10.207.0.56;  # lotuswurzel = wiesbaden1
+    #router id 10.207.11.37;  # lotuswurzel = mainz11 ... noch zu reservieren
 
     table ffhh; # BGP Peerings
     table ibgp;
@@ -29,12 +30,13 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         return (net ~ [172.31.0.0/16+]);
     }
 
-    function is_self_net() {
-        return (net ~ [10.56.0.0/16+]);
+    function is_self_nets() {
+        return (net ~ [10.56.0.0/16+,
+                       10.37.0.0/16+]);
     }
 
     function is_self() {
-        return (proto = "static_ffhh");
+        ??? return (proto = "static_ffhh");
     }
 
     function is_dn42_aggregate() {
@@ -136,11 +138,18 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         next hop self;
     };
 
-    template bgp bgp_icvpn {
-        local as 65112;
+    template bgp bgp_ic_wi {
+        local 10.207.0.56 as 65036;
+        router id 10.207.0.56;  # lotuswurzel = wiesbaden1
         table icvpn;
         import where (is_freifunk_dn42() && !is_self_net());
-        export all;
+        export all;  # oder nur eigene???
+        direct;
+    };
+
+    template bgp bgp_ic_mz from bgp_ic_wi {
+        local 10.207.11.37 as 65037;
+        router id 10.207.11.37;  # lotuswurzel = mainz11 ... noch zu reservieren
     };
 
     # iBGP (siehe IPv6; ggf. eigenen Eintrag entfernen, falls von anderem gateway übernommen, bzw. neuen gateway )
@@ -176,6 +185,12 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     # eBGP (siehe IPv6)
 
     protocol bgp Augsburg1 from bgp_icvpn {
+        router id 10.207.0.56;  # lotuswurzel = wiesbaden1
+        neighbor 10.207.0.17 as 65050;
+    };
+
+    protocol bgp Augsburg1 from bgp_icvpn {
+        router id 10.207.11.37;  # lotuswurzel = mainz11 ... noch zu reservieren
         neighbor 10.207.0.17 as 65050;
     };
 
