@@ -39,6 +39,8 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         scan time 30;
         import where is_wi_self_net();
         export filter {
+            if is_wimz_self_nets() then
+                reject;
             krt_prefsrc = wi_addr_wi;
             accept;
         };
@@ -50,6 +52,8 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         scan time 30;
         import where is_mz_self_net();
         export filter {
+            if is_wimz_self_nets() then
+                reject;
             krt_prefsrc = mz_addr_mz;
             accept;
         };
