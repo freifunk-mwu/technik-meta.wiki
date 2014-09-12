@@ -352,6 +352,13 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         neighbor 10.207.0.27 as 65513;
     };
 
+    protocol bgp RheinNeckar from bgp_ic_wi {
+        neighbor 10.207.0.142 as 76118;
+    };
+    protocol bgp RheinNeckar from bgp_ic_mz {
+        neighbor 10.207.0.142 as 76118;
+    };
+    
     protocol bgp Treuenbrietzen from bgp_ic_wi {
         neighbor 10.207.0.18 as 65045;
     };
@@ -563,6 +570,9 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
      neighbor fec0::a:cf:0:83 as 65052;
     };
     
+    protocol bgp RheinNeckar from bgp_icvpn {
+     neighbor fec0::a:cf:0:142 as 76118;
+    };
     protocol bgp Schwarzach from bgp_icvpn {
      neighbor fec0::a:cf:0:56 as 65527;
     };
