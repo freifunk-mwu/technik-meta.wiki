@@ -4,183 +4,108 @@
 Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gateway#bird6_routing_daemon) und langsames Anpassen an unsere Situation
 
 ## bird IPv4:
-    #router id 10.207.0.56;  # lotuswurzel = wiesbaden1
-    #router id 10.207.11.37;  # lotuswurzel = mainz11 ... noch zu reservieren
+    define wi_addr_ic = 10.207.0.56;  # lotuswurzel = wiesbaden1
+    define mz_addr_ic = 10.207.11.37;  # lotuswurzel = mainz11
+    define wi_addr_wi = 10.56.0.23;
+    define mz_addr_mz = 10.37.0.23;
+    define wi_router_id = wi_addr_ic;
+    define mz_router_id = mz_addr_ic;
 
-    table ffhh; # BGP Peerings
-    table ibgp;
-    table icvpn; # BGP Peerings (ICVPN)
-    table freifunk; # Kernel table 560 (Routing from Freifunk networks)
+    table ic_wi; # BGP Peerings (ICVPN)
 
     function is_freifunk_dn42() {
         return (net ~ [
             10.0.0.0/8{12,32},
-            10.100.0.0/14,
             172.22.0.0/15+,
             172.31.0.0/16
             ]);
     }
 
-    function is_freifunk() {
-        return (net ~ [10.0.0.0/8+]);
-    }
-
-    function is_chaosvpn() {
-        return (net ~ [172.31.0.0/16+]);
-    }
-
-    function is_self_nets() {
+    function is_wimz_self_nets() {
         return (net ~ [10.56.0.0/16+,
                        10.37.0.0/16+]);
     }
 
-    function is_self() {
-        ??? return (proto = "static_ffhh");
+    function is_wi_self_net() {
+        return (net ~ [10.56.0.0/16+]);
     }
 
-    function is_dn42_aggregate() {
-        return (net ~ [172.22.0.0/15{16,32}]);
+    function is_mz_self_net() {
+        return (net ~ [10.37.0.0/16+]);
     }
 
-    filter ffhh_internal_export {
-        if (proto = "dn42_aggregate_ffhh" || proto = "local_ffhh") then accept;
-        if (source != RTS_BGP && proto != "pipe_icvpn") then reject; 
-        if (proto ~ "bgp_ibgp_*") then reject;
-        if (is_dn42_aggregate()) then reject;
-        accept;
-    }
-
-
-    protocol pipe pipe_ffhh {
-        peer table ffhh;
-        import all;
-        export none;
-    };
-
-    protocol pipe pipe_icvpn {
-        table ffhh;
-        peer table icvpn;
-        export where is_self();
-        import all;
-        mode opaque;
-    };
-
-    protocol pipe pipe_freifunk {
-        peer table freifunk;
-        import none;
-        export all;
-    };
-
-    protocol pipe pipe_ibgp {
-        peer table ibgp;
-        import all;
-        export where !is_self_net();
-        mode opaque;
-    };
-
-    protocol kernel kernel_master {
-        scan time 20;
-        import none;
+    protocol kernel kernel_wi {
+        scan time 30;
+        import where is_wi_self_net();
         export filter {
-            krt_prefsrc = 10.112.10.1;
+            krt_prefsrc = wi_addr_wi;
             accept;
         };
+        table ic_wi;
+        kernel table 56;
     };
 
-    protocol kernel kernel_freifunk {
-        scan time 20;
-        import none;
+    protocol kernel kernel_mz {
+        scan time 30;
+        import where is_mz_self_net();
         export filter {
-            krt_prefsrc = 10.112.10.1;
+            krt_prefsrc = mz_addr_mz;
             accept;
         };
-        table freifunk;
-        device routes;
-        kernel table 42;
+        table ic_mz;
+        kernel table 37;
     };
 
-    # This pseudo-protocol watches all interface up/down events.
-    protocol device {
-        scan time 10;       # Scan interfaces every 10 seconds
-    };
-
-    protocol static unreachable_default {
-        table freifunk;
-        route 0.0.0.0/0 reject;
-    };
-
-    protocol static static_ffhh {
-        table ffhh;
-        route 10.112.0.0/16 reject;
-    };
-
-    protocol static local_ffhh {
-        table ffhh;
-        route 10.112.0.0/18 via "freifunk";
-    };
-
-    protocol static dn42_aggregate_ffhh {
-        table ffhh;
-        route 172.22.0.0/15 reject;
-    };
-
-
-    template bgp bgp_ibgp {
-        local as 65112;
-        table ibgp;
-        import filter {
-            preference = 99;
-            accept;
-        };
+    template bgp bgp_ibgp_wi {
+        local wi_addr_wi as 65036;
+        router id wi_router_id;
+        table ic_wi;
+        import none;  # EXPERIMENT !!!!!
         export all;
-        gateway direct;
-        next hop self;
+        direct;
+        gateway direct; ???
+        next hop self; ???
+    };
+
+    template bgp bgp_ibgp_mz from bgp_ibgp_wi {
+        local mz_addr_mz as 65037;
+        router id mz_router_id;
+        table ic_mz;
     };
 
     template bgp bgp_ic_wi {
-        local 10.207.0.56 as 65036;
-        router id 10.207.0.56;  # lotuswurzel = wiesbaden1
-        table icvpn;
-        import where (is_freifunk_dn42() && !is_self_net());
+        local wi_adr_ic as 65036;
+        router id wi_router_id;
+        table ic_wi;
+        import where (is_freifunk_dn42() && !is_wimz_self_nets());
         export all;  # oder nur eigene???
         direct;
     };
 
     template bgp bgp_ic_mz from bgp_ic_wi {
-        local 10.207.11.37 as 65037;
-        router id 10.207.11.37;  # lotuswurzel = mainz11 ... noch zu reservieren
+        local mz_addr_ic as 65037;
+        router id mz_router_id;  # lotuswurzel = mainz11
+        table ic_mz;
     };
 
     # P E E R I N G S
     # iBGP (siehe IPv6; ggf. eigenen Eintrag entfernen, falls von anderem gateway übernommen, bzw. neuen gateway )
 
-    protocol bgp srv01 from bgp_ibgp {
-        neighbor 10.112.1.1 as 65112;
-    };
+    #protocol bgp wiesbaden11 from bgp_ibgp_wi { # hinterschinken = wiesbaden11
+    #    neighbor 10.56.0.5 as 65036;
+    #};
 
-    protocol bgp hamburg01 from bgp_ibgp {
-        neighbor 10.112.14.1 as 65112;
-    };
+    #protocol bgp wiesbaden12 from bgp_ibgp_wi { # spinat = wiesbaden12
+    #    neighbor 10.56.0.7 as 65036;
+    #};
 
-    protocol bgp hamburg04 from bgp_ibgp {
-        neighbor 10.112.8.1 as 65112;
-    };
+    #protocol bgp mainz1 from bgp_ibgp_mz { # hinterschinken = mainz1
+    #    neighbor 10.37.0.5 as 65037;
+    #};
 
-    protocol bgp hamburg05 from bgp_ibgp {
-        neighbor 10.112.18.1 as 65112;
-    };
-
-    protocol bgp hamburg06 from bgp_ibgp {
-        neighbor 10.112.20.1 as 65112;
-    };
-
-    protocol bgp hamburg07 from bgp_ibgp {
-        neighbor 10.112.16.1 as 65112;
-    };
-
-    protocol bgp hamburg08 from bgp_ibgp {
-        neighbor 10.112.22.1 as 65112;
-    };
+    #protocol bgp mainz2 from bgp_ibgp_mz { # spinat = mainz2
+    #    neighbor 10.37.0.7 as 65037;
+    #};
 
     # P E E R I N G S
     # eBGP (siehe IPv6)
@@ -421,13 +346,6 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     };
     protocol bgp Oldenburg1 from bgp_ic_mz {
         neighbor 10.207.0.27 as 65513;
-    };
-
-    protocol bgp Schwarzach1 from bgp_ic_wi {
-        neighbor 10.207.0.56 as 65527;
-    };
-    protocol bgp Schwarzach1 from bgp_ic_mz {
-        neighbor 10.207.0.56 as 65527;
     };
 
     protocol bgp Treuenbrietzen from bgp_ic_wi {
