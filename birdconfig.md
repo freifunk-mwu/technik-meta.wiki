@@ -11,7 +11,8 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     define wi_router_id = wi_addr_ic;
     define mz_router_id = mz_addr_ic;
 
-    table ic_wi; # BGP Peerings (ICVPN)
+    table ic_wi; # BGP Peerings 4 wi (ICVPN)
+    table ic_mz; # BGP Peerings 4 mz (ICVPN)
 
     function is_freifunk_dn42() {
         return (net ~ [
@@ -63,8 +64,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         import none;  # EXPERIMENT !!!!!
         export all;
         direct;
-        gateway direct; ???
-        next hop self; ???
+        gateway direct;
     };
 
     template bgp bgp_ibgp_mz from bgp_ibgp_wi {
