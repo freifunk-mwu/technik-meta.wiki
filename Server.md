@@ -5,7 +5,7 @@ Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Servern betrieben
 
 ##Freifunk Gateways
 
-### *Gate01* - Hartwurstsuppe
+### *Gate02* - Hartwurstsuppe
 Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
 
 Bestellt, bereit, noch nicht installiert.
