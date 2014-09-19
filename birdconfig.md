@@ -35,6 +35,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         return (net ~ [10.37.0.0/16+]);
     }
 
+    # import only self from kernel, export anything but wi&mz
     protocol kernel kernel_wi {
         scan time 30;
         import where is_wi_self_net();
@@ -61,12 +62,13 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         kernel table 37;
     };
 
+    # templates for iBGP
     template bgp bgp_ibgp_wi {
         local wi_addr_wi as 65036;
         router id wi_router_id;
         table ic_wi;
         import all;  # EXPERIMENT !!!!!
-        export all;
+        export where source = RTS_BGP;
         direct;
         gateway direct;
     };
@@ -77,12 +79,13 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         table ic_mz;
     };
 
+    # templates for eBGP
     template bgp bgp_ic_wi {
         local wi_adr_ic as 65036;
         router id wi_router_id;
         table ic_wi;
         import where (is_freifunk_dn42() && !is_wimz_self_nets());
-        export all;  # oder nur eigene???
+        export where (is_wi_self_net() || (source = RTS_BGP));  # oder nur eigene???
         direct;
     };
 
@@ -90,6 +93,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         local mz_addr_ic as 65037;
         router id mz_router_id;  # lotuswurzel = mainz11
         table ic_mz;
+        export where (is_mz_self_net() || (source = RTS_BGP));  # oder nur eigene???
     };
 
     # P E E R I N G S
@@ -219,12 +223,12 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         neighbor 10.207.0.35 as 65026;
     };
 
-    protocol bgp Freiburg1 from bgp_ic_wi {
-        neighbor 10.207.0.21 as 65026;
-    };
-    protocol bgp Freiburg1 from bgp_ic_mz {
-        neighbor 10.207.0.21 as 65026;
-    };
+    #protocol bgp Freiburg1 from bgp_ic_wi {
+    #    neighbor 10.207.0.21 as 65026;
+    #};
+    #protocol bgp Freiburg1 from bgp_ic_mz {
+    #    neighbor 10.207.0.21 as 65026;
+    #};
 
     protocol bgp Gronau1 from bgp_ic_wi {
         neighbor 10.207.0.55 as 65526;
@@ -388,200 +392,266 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     };
 
 ## bird IPv6:
+    define wi_addr_ic = fec0::a:cf:0:38;
+    define mz_addr_ic = fec0::a:cf:b:25
+    define wi_addr_wi = fd56:b4dc:4b1e::a38:17;
+    define mz_addr_mz = fd37:b4dc:4b1e::a25:17;
+    define wi_router_id = 10.207.0.56;   # lotuswurzel = wiesbaden1
+    define mz_router_id = 10.207.11.37;  # lotuswurzel = mainz11
 
-    # the ff ip of the gateway
-    router id 10.112.10.1;  # edit for new     gateway
+    # routing tables
+    table ic_wi; # BGP Peerings 4 wi (ICVPN)
+    table ic_mz; # BGP Peerings 4 mz (ICVPN)
 
-# routing tables
-    table ffhh;
-
-# filter to check ulas
+    # filter to check ulas
     function is_ula() {
      return (net ~ [ fc00::/7{48,64} ]);
     }
-    
-    function is_self() {
-        return (proto = "static_ffhh");
-    }
-    
-    filter ffhh_internal_export {
-            if (proto = "local_ffhh") then accept;
-            if (source != RTS_BGP) then reject; 
-            if (is_ula() && proto != "static_ffhh") then accept;
-            else reject;
+
+    function is_wimz_self_nets() {
+        return (net ~ [fd56:b4dc:4b1e::/48+,
+                       fd56:b4dc:4b1e::/48+]);
     }
 
-# don't use kernel's routes for bird, but export bird's routes to kernel
-    protocol kernel {
-     scan time 20;  # Scan kernel routing table every 20 seconds
-     import none;  # Default is import all
-     export all;
+    function is_wi_self_net() {
+        return (net ~ [fd56:b4dc:4b1e::/48+]);
     }
 
-# This pseudo-protocol watches all interface up/down events.
-    protocol device {
-     scan time 10;  # Scan interfaces every 10 seconds
+    function is_mz_self_net() {
+        return (net ~ [fd37:b4dc:4b1e::/48+]);
     }
 
-# define our routes
-    protocol static static_ffhh {
-     table ffhh;
-    
-        # reject route if announced from external
-     route fd51:2bb2:fd0d::/48 reject;
+    # import only self from kernel, export anything but wi&mz
+    protocol kernel kernel_wi {
+        scan time 30;
+        import where is_wi_self_net();
+        export filter {
+            if is_wimz_self_nets() then
+                reject;
+            krt_prefsrc = wi_addr_wi;
+            accept;
+        };
+        table ic_wi;
+        kernel table 56;
     };
-    
-    protocol static local_ffhh {
-        table ffhh;
-        route fd51:2bb2:fd0d::/64 via "br-ffhh";
+
+    protocol kernel kernel_mz {
+        scan time 30;
+        import where is_mz_self_net();
+        export filter {
+            if is_wimz_self_nets() then
+                reject;
+            krt_prefsrc = mz_addr_mz;
+            accept;
+        };
+        table ic_mz;
+        kernel table 37;
     };
-    
-    
-    protocol pipe pipe_ffhh {
-     peer table ffhh;
-     import all;
-        export none;
-    };
-    
-# template for internal routing
-    template bgp bgp_ibgp {
-        table ffhh;
-     local as 65112;
-     source address fd51:2bb2:fd0d::c01;  # edit: own ip of gateway
-        import all;
+
+    # templates for iBGP
+    template bgp bgp_ibgp_wi {
+        local wi_addr_wi as 65036;
+        router id wi_router_id;
+        table ic_wi;
+        import all;  # EXPERIMENT !!!!!
         export where source = RTS_BGP;
+        direct;
         gateway direct;
-        next hop self;
-    };
- 
-# icvpn template for hamburg03
-    template bgp bgp_icvpn {
-     local as 65112;
-     source address fec0::a:cf:0:3d; # edit for new gateway
-     table ffhh;
-     import where is_ula();
-     export where is_self() || (source = RTS_BGP);
     };
 
-# iBGP peerings
-    protocol bgp srv01 from bgp_ibgp {
-        neighbor fd51:2bb2:fd0d::101 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg01 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::e01 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg04 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::801 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg05 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::d01 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg06 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::f01 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg07 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::a01 as 65112; # edit: ip of remote gateway
-    };
-    
-    protocol bgp hamburg08 from bgp_ibgp {
-     neighbor fd51:2bb2:fd0d::b01 as 65112; # edit: ip of remote gateway
+    template bgp bgp_ibgp_mz from bgp_ibgp_wi {
+        local mz_addr_mz as 65037;
+        router id mz_router_id;
+        table ic_mz;
     };
 
-# eBGP peerings
+    # templates for eBGP
+    template bgp bgp_ic_wi {
+        local wi_adr_ic as 65036;
+        router id wi_router_id;
+        table ic_wi;
+        import where (is_ula() && !is_wimz_self_nets());
+        export where (is_wi_self_net() || (source = RTS_BGP));  # oder nur eigene???
+        direct;
+    };
 
-    protocol bgp Augsburg1 from bgp_icvpn {
+    template bgp bgp_ic_mz from bgp_ic_wi {
+        local mz_addr_ic as 65037;
+        router id mz_router_id;
+        table ic_mz;
+        export where (is_mz_self_net() || (source = RTS_BGP));  # oder nur eigene???
+    };
+
+    # P E E R I N G S
+    # #### iBGP #####
+
+    #protocol bgp wiesbaden11 from bgp_ibgp_wi { # hinterschinken = wiesbaden11
+    #    neighbor fd56:b4dc:4b1e::a38:5 as 65036;
+    #};
+
+    #protocol bgp wiesbaden12 from bgp_ibgp_wi { # spinat = wiesbaden12
+    #    neighbor fd56:b4dc:4b1e::a38:7 as 65036;
+    #};
+
+    #protocol bgp mainz1 from bgp_ibgp_mz { # hinterschinken = mainz1
+    #    neighbor fd37:b4dc:4b1e::a25:5 as 65037;
+    #};
+
+    #protocol bgp mainz2 from bgp_ibgp_mz { # spinat = mainz2
+    #    neighbor fd37:b4dc:4b1e::a25:7 as 65037;
+    #};
+
+    # P E E R I N G S
+    # #### eBGP #####
+
+    protocol bgp Augsburg1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:a as 65050;
+    };
+    protocol bgp Augsburg1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:a as 65050;
     };
     
-    protocol bgp Bayreuth from bgp_icvpn {
+    protocol bgp Bayreuth_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:19 as 65025;
+    };
+    protocol bgp Bayreuth_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:19 as 65025;
     };
     
-    protocol bgp Berlin1 from bgp_icvpn {
+    protocol bgp Berlin1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:5 as 44194;
+    };
+    protocol bgp Berlin1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:5 as 44194;
     };
     
-    protocol bgp Bielefeld1 from bgp_icvpn {
+    protocol bgp Bielefeld1_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:59 as 65529;
+    };
+    protocol bgp Bielefeld1_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:59 as 65529;
     };
     
-    protocol bgp Bielefeld2 from bgp_icvpn {
+    protocol bgp Bielefeld2_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:60 as 65529;
+    };
+    protocol bgp Bielefeld2_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:60 as 65529;
     };
     
-    protocol bgp diac24 from bgp_icvpn {
+    protocol bgp Bremen2_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:? as 65196;
+    };
+    protocol bgp Bremen2_mz from bgp_ic_mz {
+        neighbor fec0::a:cf:0:? as 65196;
+    };
+
+    protocol bgp Darmstadt1_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:? as 65038;
+    };
+    protocol bgp Darmstadt1_mz from bgp_ic_mz {
+        neighbor fec0::a:cf:0:? as 65038;
+    };
+
+    protocol bgp Darmstadt2_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:? as 65038;
+    };
+    protocol bgp Darmstadt2_mz from bgp_ic_mz {
+        neighbor fec0::a:cf:0:? as 65038;
+    };
+
+    protocol bgp diac24_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:ac:16 as 64600;
+    };
+    protocol bgp diac24_mz from bgp_ic_mz {
         neighbor fec0::a:cf:ac:16 as 64600;
     };
     
-    protocol bgp Franken1 from bgp_icvpn {
+    protocol bgp Franken1_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:17 as 65024;
+    };
+    protocol bgp Franken1_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:17 as 65024;
     };
     
-    protocol bgp Franken2 from bgp_icvpn {
+    protocol bgp Franken2_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:18 as 65024;
+    };
+    protocol bgp Franken2_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:18 as 65024;
     };
     
-    protocol bgp Freiburg1 from bgp_icvpn {
-        neighbor fec0::a:cf:0:21 as 65060;
-    };
+    #protocol bgp Freiburg1_wi from bgp_ic_wi {
+    #    neighbor fec0::a:cf:0:21 as 65060;
+    #};
     
-    protocol bgp Gronau1 from bgp_icvpn {
+    protocol bgp Gronau1_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:50 as 65526;
+    };
+    protocol bgp Gronau1_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:50 as 65526;
     };
     
-    protocol bgp Gronau2 from bgp_icvpn {
+    protocol bgp Gronau2_wi from bgp_ic_wi {
+        neighbor fec0::a:cf:0:51 as 65526;
+    };
+    protocol bgp Gronau2_mz from bgp_ic_mz {
         neighbor fec0::a:cf:0:51 as 65526;
     };
     
-    protocol bgp Kiel1 from bgp_icvpn {
-     neighbor fec0::a:cf:0:35 as 65525;
+    protocol bgp Kiel3_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:36 as 65525;
     };
-    
-    protocol bgp Kiel3 from bgp_icvpn {
+    protocol bgp Kiel3_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:36 as 65525;
     };
     
-    protocol bgp Kiel4 from bgp_icvpn {
-     neighbor fec0::a:cf:0:3a as 65525;
+    protocol bgp Ljubljana1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:3:23 as 65023;
     };
-    
-    protocol bgp Koeln from bgp_icvpn {
-     neighbor fec0::a:cf:0:57 as 65528;
-    };
-    
-    protocol bgp Ljubljana1 from bgp_icvpn {
+    protocol bgp Ljubljana1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:3:23 as 65023;
     };
     
-    protocol bgp Ljubljana2 from bgp_icvpn {
+    protocol bgp Ljubljana2_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:3:30 as 64768;
+    };
+    protocol bgp Ljubljana2_mz from bgp_ic_mz {
      neighbor fec0::a:cf:3:30 as 64768;
     };
     
-    protocol bgp Luebeck1 from bgp_icvpn {
+    protocol bgp Luebeck1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:82 as 65052;
+    };
+    protocol bgp Luebeck1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:82 as 65052;
     };
     
-    protocol bgp Luebeck2 from bgp_icvpn {
+    protocol bgp Luebeck2_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:83 as 65052;
+    };
+    protocol bgp Luebeck2_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:83 as 65052;
     };
     
-    protocol bgp RheinNeckar from bgp_icvpn {
+    protocol bgp RheinNeckar_wi from bgp_ic_wi {
      neighbor fec0::a:cf:0:142 as 76118;
     };
-    protocol bgp Schwarzach from bgp_icvpn {
-     neighbor fec0::a:cf:0:56 as 65527;
+    protocol bgp RheinNeckar_mz from bgp_ic_mz {
+     neighbor fec0::a:cf:0:142 as 76118;
     };
-    
-    protocol bgp Weimar1 from bgp_icvpn {
+
+    protocol bgp Weimar1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:3 as 65042;
+    };
+    protocol bgp Weimar1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:3 as 65042;
     };
     
-    protocol bgp Wermelskirchen1 from bgp_icvpn {
+    protocol bgp Wermelskirchen1_wi from bgp_ic_wi {
+     neighbor fec0::a:cf:0:7 as 65530;
+    };
+    protocol bgp Wermelskirchen1_mz from bgp_ic_mz {
      neighbor fec0::a:cf:0:7 as 65530;
     };
 
