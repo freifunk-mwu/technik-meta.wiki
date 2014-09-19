@@ -65,7 +65,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         local wi_addr_wi as 65036;
         router id wi_router_id;
         table ic_wi;
-        import none;  # EXPERIMENT !!!!!
+        import all;  # EXPERIMENT !!!!!
         export all;
         direct;
         gateway direct;
