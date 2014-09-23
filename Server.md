@@ -10,6 +10,11 @@ Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
 
 Bestellt, bereit, noch nicht installiert.
 
+* Verwendungszweck:
+    * Standard Gluon Gate
+    * DNS Master für Freifunk interne DNS Zonen:
+        * ffmz.org
+        * ffwi.org
 * Hardware:
     * Root-Server Eco XS
     * 2x CPU 1.5 GHz AMD - 2GB Ram
@@ -21,9 +26,14 @@ Server vom CCCMZ e.V. für Wiesbaden - Verantwortlich: Roy Kabel (todo!)
 
 Geplant, beantragt.
 
+* Verwendungszweck:
+    * Standard Gluon Gate
+
 ### *Gate05* - Hinterschinken
 Privater Server - Verantwortlich: Spky
 
+* Verwendungszweck:
+    * Standard Gluon Gate
 * Extern:
     * 94.23.58.68
     * 2001:41d0:2:3b44::1
@@ -44,6 +54,8 @@ Privater Server - Verantwortlich: Spky
 ### *Gate07* - Spinat
 Privater Server - Verantwortlich: Ungenannter
 
+* Verwendungszweck:
+    * Standard Gluon Gate
 * Extern:
     *
     * ssh port 10001
@@ -61,6 +73,8 @@ Privater Server - Verantwortlich: Ungenannter
 ### *Gate23* - Lotuswurzel
 Privater Server - Verantwortlich: Kokel
 
+* Verwendungszweck:
+    * Standard Gluon Gate
 * Extern:
     * 176.9.204.70
         * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
@@ -81,10 +95,15 @@ Privater Server - Verantwortlich: Kokel
 
 ##Weitere Server
 
-### *Hidden DNS Master* - Linse
+### Linse
 Privater Server - Verantwortlich: Kokel
- - für öffentliche Domains -
 
+Verwendungszweck:
+* Hidden Primary für öffentliche DNS Zonen:
+    * freifunk-mainz.de
+    * freifunk-wiesbaden.de
+    * ffmz.org
+    * ffwi.org
 * Extern:
     * 176.9.211.141
         * Reverse-DNS: linse.freifunk-wiesbaden.de
@@ -92,14 +111,11 @@ Privater Server - Verantwortlich: Kokel
         * Reverse-DNS: linse.freifunk-wiesbaden.de
 * Hostname:
     * linse.freifunk-wiesbaden.de
-* verwaltet Domains für:
-    * freifunk-mainz.de
-    * freifunk-wiesbaden.de
-    * ffmz.org
-    * ffwi.org
 
-### *Build-Server* - Pudding
+### Pudding
 Privater Server - Verantwortlich: Spky (& Maesto)
+
+Verwendungszweck: Build-Server
 
 * Extern:
     * morgo.igeh.me
