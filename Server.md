@@ -81,8 +81,9 @@ Privater Server - Verantwortlich: Kokel
 
 ##Weitere Server
 
-### *DNS-Master* - Linse
+### *Hidden DNS Master* - Linse
 Privater Server - Verantwortlich: Kokel
+ - für öffentliche Domains -
 
 * Extern:
     * 176.9.211.141
