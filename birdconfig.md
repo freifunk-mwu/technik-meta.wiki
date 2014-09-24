@@ -13,10 +13,9 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     #define mz_router_id = mz_addr_ic;
     router id 10.207.0.56;  # dummy
     
-    table ic_wi; # BGP Peerings 4 wi (ICVPN)
-    table ic_mz; # BGP Peerings 4 mz (ICVPN)
+    table ic_wi; # BGP Peerings 4 wi (ICVPN) and local wi nets
+    table ic_mz; # BGP Peerings 4 mz (ICVPN) and local mz nets
     table kern_wimz;
-    table bla;
     
     function is_freifunk_dn42() {
         return (net ~ [
@@ -39,28 +38,23 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
         return (net ~ [10.37.0.0/16+]);
     }
     
-    # TEST
+    # necessary to inform bird about devices
     protocol device {
         scan time 30;
-        table bla;
     };
-    # import only self from kernel, export anything but wi&mz
-    protocol kernel kern_import {
-        scan time 30;
-        import where is_wimz_self_nets();
-        export none;
-        table kern_wimz;
-        kernel table 254;   # main
-    };
-    protocol pipe pipe_imp_wi {
-        import where is_wi_self_net();
-        export none;
+    # learn about directly connected community subnets
+    protocol direct wi_subnets {
+        interface 10.56.0.0/16;
         table ic_wi;
-        peer table kern_wimz;
     };
-    protocol pipe pipe_imp_mz from pipe_imp_wi {
-        import where is_mz_self_net();
+    protocol direct mz_subnets {
+        interface 10.37.0.0/16;
         table ic_mz;
+    };
+    # dummy
+    protocol direct wimz_subnets {
+        interface 10.0.0.0/8;
+        table kern_wimz;
     };
     
     protocol kernel kernel_wi {
