@@ -1,5 +1,61 @@
 # Test Cases
 
+## Übersicht
+
+Nr. | cat | MS | Test
+--- | --- | ---: | ---
+1.1 | [rt](#cat_routing "routing") | ? | [Aufruf von tmp.to auf wi-client](#rt_wi_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Wiesbadener Node")
+1.2 | [rt](#cat_routing "routing") | ? | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
+1.3 | [rt](#cat_routing "routing") | ? | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
+2.1 | [fo](#cat_failover "failover") | ? | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
+
+## Testfälle
+
+1. Routing-Testfälle
+
+  1. <a name="rt_wi_cl_tmpto"/> Aufruf von tmp.to auf wi-client
+    * Kategorie: [routing](#cat_routing "routing")
+    * ab Milestone: ?
+    * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
+    * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://tmp.to> aufgerufen.
+    * Nachbedingung: Alle Aufrufe von <http://tmp.to> zeigen, dass der Ano-Dienst als Absender auftaucht.
+      * Methode: Beobachtung auf Clients.
+
+  2. <a name="rt_mz_cl_tmpto"/> Aufruf von tmp.to auf mz-client
+    * Kategorie: [routing](#cat_routing "routing")
+    * ab Milestone: ?
+    * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz) und Clients
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
+    * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://tmp.to> aufgerufen.
+    * Nachbedingung: Alle Aufrufe von <http://tmp.to> zeigen, dass der Ano-Dienst als Absender auftaucht.
+      * Methode: Beobachtung auf Clients.
+
+  3. <a name="rt_wi_cl_wiinfo"/> Aufruf von wi-Info auf wi-client
+    * Kategorie: [routing](#cat_routing "routing")
+    * ab Milestone: ?
+    * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
+    * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://10.207.0.56/infopage> aufgerufen.
+    * Nachbedingung: Alle Aufrufe von <http://10.207.0.56/infopage> zeigen, dass die Clients auf die IC-VPN-Infopage auf der Lotuswurzel zugreifen können, egal an welchem Gate sie angemeldet sind.
+      * Methode: Beobachtung auf Clients.
+
+2. failover-Testfälle
+
+  1. <a name="fo_wm_ga_break"/> Ausfall eines Gates
+    * Kategorie: [failover](#cat_failover "failover")
+    * ab Milestone: ?
+    * s. a.: [Details](#sz_ga_break "Ein Freifunk-Gateway fällt komplett aus")
+    * benötigt: mindestens zwei Gates, mindestens doppelt so viele Nodes und wiederum doppelt so viele Clients
+    * Vorbedingungen: jedes Gate wurde von mindestens einem wi-Node und einem mz-Node gewählt; mindestens ein Client ist an jedem Gate angemeldet; an jedem Node steht ein zusätzlicher Reserve-Client bereit (noch nicht eingewählt); Zugriff auf alle Clients
+    * Ablauf: Es wird der Ausfall eines Gates simuliert, indem dieses von beiden fastd-Wolken getrennt wird. Danach (!) werden die Reserve-Clients ebenfalls am Netz angemeldet.
+    * Nachbedingung: Alle Reserve-Clients konnten sich problemfrei am Netz anmelden - über ein noch funktionierendes Gate. Die vorher schon angemeldeten Clients wechseln nach *(wie lange???)* selbständig auf ein noch funktionierendes Gate und können danach weiterarbeiten.
+      * Methode: Beobachtung auf Clients (und Karte?).
+
+
+
+# Ausfallszenarien
+
 Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehlerbehandlung zu beleuchten.
 
 * Ein Freifunk-Gateway fällt komplett aus
