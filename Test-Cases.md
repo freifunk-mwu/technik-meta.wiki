@@ -2,12 +2,12 @@
 
 ## Übersicht
 
-Nr. | cat | MS | Test
---- | --- | ---: | ---
-1.1 | [rt](#cat_routing "routing") | ? | [Aufruf von tmp.to auf wi-client](#rt_wi_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Wiesbadener Node")
-1.2 | [rt](#cat_routing "routing") | ? | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
-1.3 | [rt](#cat_routing "routing") | ? | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
-2.1 | [fo](#cat_failover "failover") | ? | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
+Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com/freifunk-mwu/technik-meta/milestones "Meilenstein") | Test
+--- | --- | --- | ---: | ---
+1.1 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf wi-client](#rt_wi_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Wiesbadener Node")
+1.2 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
+1.3 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
+2.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
 
 ## Testfälle
 
@@ -15,6 +15,7 @@ Nr. | cat | MS | Test
 
   1. <a name="rt_wi_cl_tmpto"/> Aufruf von tmp.to auf wi-client
     * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
     * ab Milestone: ?
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
@@ -24,6 +25,7 @@ Nr. | cat | MS | Test
 
   2. <a name="rt_mz_cl_tmpto"/> Aufruf von tmp.to auf mz-client
     * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
     * ab Milestone: ?
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
@@ -33,6 +35,7 @@ Nr. | cat | MS | Test
 
   3. <a name="rt_wi_cl_wiinfo"/> Aufruf von wi-Info auf wi-client
     * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
     * ab Milestone: ?
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
@@ -44,6 +47,7 @@ Nr. | cat | MS | Test
 
   1. <a name="fo_wm_ga_break"/> Ausfall eines Gates
     * Kategorie: [failover](#cat_failover "failover")
+    * Durchführung: manuell
     * ab Milestone: ?
     * s. a.: [Details](#sz_ga_break "Ein Freifunk-Gateway fällt komplett aus")
     * benötigt: mindestens zwei Gates, mindestens doppelt so viele Nodes und wiederum doppelt so viele Clients
