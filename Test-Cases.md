@@ -7,6 +7,7 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
 1.1 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf wi-client](#rt_wi_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Wiesbadener Node")
 1.2 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
 1.3 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
+1.4 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Inter Community Routing](#rt_wi_mz"Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
 2.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
 
 ## Testfälle
@@ -43,6 +44,16 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
     * Nachbedingung: Alle Aufrufe von <http://10.207.0.56/infopage> zeigen, dass die Clients auf die IC-VPN-Infopage auf der Lotuswurzel zugreifen können, egal an welchem Gate sie angemeldet sind.
       * Methode: Beobachtung auf Clients.
 
+  4. <a name="rt_wi_mz"/> Inter Community Routing
+    * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
+    * ab Milestone: ?
+    * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
+    * Ablauf: Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.
+    * Nachbedingung: Alle Ping Befehle sind erfolgreich.
+      * Methode: Beobachtung auf Clients.
+
 2. failover-Testfälle
 
   1. <a name="fo_wm_ga_break"/> Ausfall eines Gates
@@ -51,9 +62,9 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
     * ab Milestone: ?
     * s. a.: [Details](#sz_ga_break "Ein Freifunk-Gateway fällt komplett aus")
     * benötigt: mindestens zwei Gates, mindestens doppelt so viele Nodes und wiederum doppelt so viele Clients
-    * Vorbedingungen: jedes Gate wurde von mindestens einem wi-Node und einem mz-Node gewählt; mindestens ein Client ist an jedem Gate angemeldet; an jedem Node steht ein zusätzlicher Reserve-Client bereit (noch nicht eingewählt); Zugriff auf alle Clients
+    * Vorbedingungen: jedes Gate wurde von mindestens einem wi-Node und einem mz-Node gewählt; mindestens ein Client ist an jedem Node angemeldet; an jedem Node steht ein zusätzlicher Reserve-Client bereit (noch nicht eingewählt); Zugriff auf alle Clients
     * Ablauf: Es wird der Ausfall eines Gates simuliert, indem dieses von beiden fastd-Wolken getrennt wird. Danach (!) werden die Reserve-Clients ebenfalls am Netz angemeldet.
-    * Nachbedingung: Alle Reserve-Clients konnten sich problemfrei am Netz anmelden - über ein noch funktionierendes Gate. Die vorher schon angemeldeten Clients wechseln nach *(wie lange???)* selbständig auf ein noch funktionierendes Gate und können danach weiterarbeiten.
+    * Nachbedingung: Alle Reserve-Clients konnten sich problemfrei am Netz anmelden - über ein noch funktionierendes Gate. Die vorher schon angemeldeten Clients erhalten nach spätestens 5 Minuten einen neuen Satz IP-Konfig per DHCP und können danach weiterarbeiten.
       * Methode: Beobachtung auf Clients (und Karte?).
 
 
@@ -88,11 +99,13 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
   * technische Tasks zur Problembehandlung:
     * zyklisches Prüfen ob der DHCP-Server läuft
     * B.A.T.M.A.N Adv Gateway-Flag entziehen
+    * DHCP-Server stoppen (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden -> DHCP Renew)
     * radvd kann weiter laufen (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden)
   * technische Tasks nach Wiederbelebung:
     * B.A.T.M.A.N Adv Gateway-Flag setzen
+    * DHCP Server starten
   * Erwartetes Verhalten nach Wiederbelebung:
-    * B.A.T.M.A.N Adv auf Freifunk Knoten wählt evtl. dieses Gateway als Gateway
+    * Im B.A.T.M.A.N Adv wird dieses Gate wieder als Gateway geführt
     * Clients erhalten IP + DNS + Gateway (IPv4)
   * Bemerkungen:
     * Case ist anwendbar bis der letzte DHCP-Server bzw. das letzte Gateway ausfällt
@@ -127,7 +140,7 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
 
 * fastd auf einem Gateway fällt aus
   * Erwartete Folgen:
-    * Verbleibende Gateways sowie Freifunk Knoten verlieren VPN-Verbindung zu diesem Gateway
+    * Verbleibende Gateways sowie Freifunk Knoten, die zu diesem Gateway eine fastd Verbindung aufgebaut hatten, verlieren fastd Verbindung zu diesem Gateway
       * nicht essentiell solange noch mindestens eine fastd Instanz auf einem verbleibenden Gateway aktiv ist
     * B.A.T.M.A.N Adv auf Freifunk Knoten wählen neues Gateway (wenn das jetzige das betroffene Gateway war)
       * schon bediente Clients erhalten nach Ablauf der DHCP-Leasetime eine neue IP + DNS + Gateway (IPv4)
@@ -139,13 +152,14 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
     * fastd wiederbeleben
   * Erwartetes Verhalten nach Wiederbelebung:
     * fastd Verbindungen zu anderen Gates werden aufgebaut
-    * Freifunk Knoten bauen fastd Verbindung wieder auf
+    * Freifunk Knoten können fastd Verbindung wieder aufbauen
 
 
 * radvd auf einem Gateway fällt aus
   * Erwartete Folgen:
     * keine essentiellen, solange noch mindestens ein radvd auf einem verbleibenden Gateway läuft (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden)
   * technische Tasks:
+    * zyklisches Prüfen ob radvd läuft
     * radvd wiederbeleben
   * Erwartetes Verhalten nach Wiederbelebung:
     * radvd sendet RAs
@@ -159,6 +173,7 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
     * Je nach Implementierung (DNS und/oder IP) funktioniert die Autoupdater Funktion der Freifunk Knoten nicht mehr
     * Community übergreifende Kommunikation per IPv6 nicht mehr möglich
   * technische Tasks:
+    * zyklisches Prüfen ob radvd läuft
     * radvd wiederbeleben
   * Erwartetes Verhalten nach Wiederbelebung:
     * radvd sendet RAs
