@@ -99,10 +99,10 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
   * technische Tasks zur Problembehandlung:
     * zyklisches Prüfen ob der DHCP-Server läuft
     * B.A.T.M.A.N Adv Gateway-Flag entziehen
-    * DHCP-Server stoppen (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden -> DHCP Renew)
+    * DHCP-Server stoppen (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden -> DHCP Renew (siehe: https://github.com/freifunk-mwu/ffctl/issues/5))
     * radvd kann weiter laufen (B.A.T.M.A.N Adv Multicast Optimierungen müssen geprüft werden)
   * technische Tasks nach Wiederbelebung:
-    * B.A.T.M.A.N Adv Gateway-Flag setzen
+    * B.A.T.M.A.N Adv Gateway-Flag wieder setzen
     * DHCP Server starten
   * Erwartetes Verhalten nach Wiederbelebung:
     * Im B.A.T.M.A.N Adv wird dieses Gate wieder als Gateway geführt
@@ -179,4 +179,3 @@ Prosa Testformulierungen, um auftretbare Störungen und deren Folgen sowie Fehle
     * radvd sendet RAs
     * Freifunk Knoten und Clients erhalten Default Route und DNS Server per RAs
     * Community übergreifende Kommunikation per IPv6 wieder möglich
-
