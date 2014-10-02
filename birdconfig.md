@@ -498,7 +498,7 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
     # P E E R I N G S
     # #### eBGP #####
     
-    # nach dem Muster, ganz viele:
+    # following the pattern, a load of 'em:
     # protocol bgp <PeerName> from ebgp_ic {
     #    neighbor <PeerAddrV6> as <PeerAS>;
     #};
