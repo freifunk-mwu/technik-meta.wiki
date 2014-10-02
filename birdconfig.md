@@ -3,11 +3,81 @@
 
 Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gateway#bird6_routing_daemon) und langsames Anpassen an unsere Situation
 
+## self_net_funcs.inc
+
+    #file self_net_funcs.inc
+
+    function is_wimz_self_nets() {
+        return (net ~ [wi_prefix_plus,
+                       mz_prefix_plus]);
+    }
+    
+    function is_wi_self_net() {
+        return (net ~ [wi_prefix_plus]);
+    }
+    
+    function is_mz_self_net() {
+        return (net ~ [wi_prefix_plus]);
+    }
+
+## kernel_integration.inc
+
+    #file kernel_integration.inc
+
+    # necessary to inform bird about devices
+    protocol device {
+        scan time 30;
+    };
+    # learn about directly connected community subnets
+    protocol direct wimz_subnets {
+        interface wi_prefix;
+        interface mz_prefix;
+        table ic;
+    };
+
+    protocol kernel kernel_wi {
+        scan time 30;
+        import none;
+        export filter {
+            if is_wimz_self_nets() then
+                reject;
+            krt_prefsrc = wi_addr_wi;
+            accept;
+        };
+        table ic;
+        kernel table 56;
+    };
+
+    protocol pipe wi2mz {
+        import all;
+        export none;
+        table ic_mz;
+        peer table ic;
+    };
+
+    protocol kernel kernel_mz {
+        scan time 30;
+        import none;
+        export filter {
+            if is_wimz_self_nets() then
+                reject;
+            krt_prefsrc = mz_addr_mz;
+            accept;
+        };
+        table ic_mz;
+        kernel table 37;
+    };
+
 ## bird IPv4:
 
-    define wi_addr_ic = 10.207.0.56;  # lotuswurzel = wiesbaden1
-    define wi_addr_wi = 10.56.0.23;
-    define mz_addr_mz = 10.37.0.23;
+    define wi_addr_ic     = 10.207.0.56;   # lotuswurzel = wiesbaden1
+    define wi_addr_wi     = 10.56.0.23;
+    define mz_addr_mz     = 10.37.0.23;
+    define wi_prefix      = 10.56.0.0/16;
+    define wi_prefix_plus = 10.56.0.0/16+;
+    define mz_prefix      = 10.37.0.0/16;
+    define mz_prefix_plus = 10.37.0.0/16+;
+
     router id 10.207.0.56;
     
     table ic; # BGP Peerings 4 wi (ICVPN) and local wimz nets
@@ -21,62 +91,14 @@ Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gatewa
             ]);
     }
     
-    function is_wimz_self_nets() {
-        return (net ~ [10.56.0.0/16+,
-                       10.37.0.0/16+]);
-    }
+    # self_net_funcs.inc needs:
+    # wi_prefix, mz_prefix, wi_prefix_plus, mz_prefix_plus
+    include "self_net_funcs.inc";
     
-    function is_wi_self_net() {
-        return (net ~ [10.56.0.0/16+]);
-    }
-    
-    function is_mz_self_net() {
-        return (net ~ [10.37.0.0/16+]);
-    }
-    
-    # necessary to inform bird about devices
-    protocol device {
-        scan time 30;
-    };
-    # learn about directly connected community subnets
-    protocol direct wi_subnets {
-        interface 10.37.0.0/16;
-        interface 10.56.0.0/16;
-        table ic;
-    };
-    
-    protocol kernel kernel_wi {
-        scan time 30;
-        import none;
-        export filter {
-            if is_wimz_self_nets() then
-                reject;
-            krt_prefsrc = wi_addr_wi;
-            accept;
-        };
-        table ic;
-        kernel table 56;
-    };
-    
-    protocol pipe wi2mz {
-        import all;
-        export none;
-        table ic_mz;
-        peer table ic;
-    };
-        
-    protocol kernel kernel_mz {
-        scan time 30;
-        import none;
-        export filter {
-            if is_wimz_self_nets() then
-                reject;
-            krt_prefsrc = mz_addr_mz;
-            accept;
-        };
-        table ic_mz;
-        kernel table 37;
-    };
+    # kernel_integration.inc needs:
+    # wi_prefix, mz_prefix, wi_addr_wi, mz_addr_mz,
+    # is_wimz_self_nets(), ic, ic_mz
+    include "kernel_integration.inc";
     
     # templates for iBGP
     template bgp bgp_ibgp_wi {
