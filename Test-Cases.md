@@ -6,60 +6,87 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
 --- | --- | --- | ---: | ---
 1.1 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf wi-client](#rt_wi_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Wiesbadener Node")
 1.2 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
-1.3 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
-1.4 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Inter Community Routing](#rt_wi_mz"Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
-2.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
+1.3 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
+1.4 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Aufruf von mz-Info auf mz-client](#rt_mz_cl_mzinfo "Aufruf von http://10.207.0.37/infopage von einem client hinter einem Mainzer Node")
+1.5 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter Community Routing](#rt_wi_mz"Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
+1.6 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter Community Routing](#rt_ic"Aufruf der Hamburger infopage auf wi-Clients und mz-Clients")
+3.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
 
 ## Testfälle
 
 1. Routing-Testfälle
 
-  1. <a name="rt_wi_cl_tmpto"/> Aufruf von tmp.to auf wi-client
+  1. <a name="rt_wi_cl_tmpto"/> Anonymisierungsdienst: Aufruf von tmp.to auf wi-client
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
-    * ab Milestone: ?
+    * ab Milestone: [Test Gluon](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon")
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
     * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://tmp.to> aufgerufen.
     * Nachbedingung: Alle Aufrufe von <http://tmp.to> zeigen, dass der Ano-Dienst als Absender auftaucht.
       * Methode: Beobachtung auf Clients.
 
-  2. <a name="rt_mz_cl_tmpto"/> Aufruf von tmp.to auf mz-client
+  2. <a name="rt_mz_cl_tmpto"/> Anonymisierungsdienst: Aufruf von tmp.to auf mz-client
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
-    * ab Milestone: ?
+    * ab Milestone: [Test Gluon](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon")
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
     * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://tmp.to> aufgerufen.
     * Nachbedingung: Alle Aufrufe von <http://tmp.to> zeigen, dass der Ano-Dienst als Absender auftaucht.
       * Methode: Beobachtung auf Clients.
 
-  3. <a name="rt_wi_cl_wiinfo"/> Aufruf von wi-Info auf wi-client
+  3. <a name="rt_wi_cl_wiinfo"/> Intra-Community Routing: Aufruf von wi-Info auf wi-client
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
-    * ab Milestone: ?
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
     * benötigt: alle Gates, mindestens ebensoviele Nodes (Wiesbaden) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
-    * Ablauf: Auf den Browsern aller Test-Clients wird der URL <http://10.207.0.56/infopage> aufgerufen.
-    * Nachbedingung: Alle Aufrufe von <http://10.207.0.56/infopage> zeigen, dass die Clients auf die IC-VPN-Infopage auf der Lotuswurzel zugreifen können, egal an welchem Gate sie angemeldet sind.
+    * Ablauf: Auf den Browsern aller Test-Clients werden die URLs <http://10.207.0.56/infopage> und <http://fec0::a:cf:0:38/infopage> aufgerufen.
+    * Nachbedingung: Alle Aufrufe der URLs zeigen, dass die Clients auf die IC-VPN-Infopage auf der Lotuswurzel zugreifen können, egal an welchem Gate sie angemeldet sind.
       * Methode: Beobachtung auf Clients.
+    * Erweiterung: sollten weitere Gates im IC-VPN als zu Wiesbaden gehörig auftauchen (wiesbaden`x`>), können zusätzlich <http://10.207.`x'`.56/infopage> und <http://fec0::a:cf:`x''`:38/infopage> geprüft werden
 
-  4. <a name="rt_wi_mz"/> Inter Community Routing
+  4. <a name="rt_mz_cl_mzinfo"/> Intra-Community Routing: Aufruf von mz-Info auf mz-client
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
-    * ab Milestone: ?
-    * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, mindestens ebensoviele Nodes (Mainz) und Clients
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein Client angemeldet; Zugriff auf diese Clients
+    * Ablauf: Auf den Browsern aller Test-Clients werden die URLs <http://10.207.1.37/infopage> und <http://fec0::a:cf:1:25/infopage> aufgerufen.
+    * Nachbedingung: Alle Aufrufe der URLs zeigen, dass die Clients auf die IC-VPN-Infopage auf der Spinat zugreifen können, egal an welchem Gate sie angemeldet sind.
+      * Methode: Beobachtung auf Clients.
+    * Erweiterung: sollten weitere Gates im IC-VPN als zu Mainz gehörig auftauchen (mainz`x`), können zusätzlich <http://10.207.`x'`>.37/infopage> und <http://fec0::a:cf:`x''`:25/infopage> geprüft werden
+
+  5. <a name="rt_wi_mz"/> Inter-Community Routing
+    * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients
     * Ablauf: Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.
     * Nachbedingung: Alle Ping Befehle sind erfolgreich.
       * Methode: Beobachtung auf Clients.
 
-2. failover-Testfälle
+  6. <a name="rt_ic"/> Inter-City Routing 1
+    * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; Hamburger infopage prinzipiell erreichbar
+    * Ablauf: Auf den Browsern aller Test-Clients werden die URLs <http://10.207.0.62/infopage> und <http://fec0::a:cf:0:3e/infopage> aufgerufen.
+    * Nachbedingung: Alle Aufrufe der URLs zeigen, dass die Clients auf die Hamburger IC-VPN-Infopage zugreifen können.
+      * Methode: Beobachtung auf Clients.
+    * Alternative: Infopage einer anderen Community nutzen.
+
+2. DNS-Testfälle
+
+3. failover-Testfälle
 
   1. <a name="fo_wm_ga_break"/> Ausfall eines Gates
     * Kategorie: [failover](#cat_failover "failover")
     * Durchführung: manuell
-    * ab Milestone: ?
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
     * s. a.: [Details](#sz_ga_break "Ein Freifunk-Gateway fällt komplett aus")
     * benötigt: mindestens zwei Gates, mindestens doppelt so viele Nodes und wiederum doppelt so viele Clients
     * Vorbedingungen: jedes Gate wurde von mindestens einem wi-Node und einem mz-Node gewählt; mindestens ein Client ist an jedem Node angemeldet; an jedem Node steht ein zusätzlicher Reserve-Client bereit (noch nicht eingewählt); Zugriff auf alle Clients
