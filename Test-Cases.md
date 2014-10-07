@@ -8,15 +8,19 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
 1.2 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [T](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon") | [Aufruf von tmp.to auf mz-client](#rt_mz_cl_tmpto "Aufruf von http://tmp.to von einem client hinter einem Mainzer Node")
 1.3 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Aufruf von wi-Info auf wi-client](#rt_wi_cl_wiinfo "Aufruf von http://10.207.0.56/infopage von einem client hinter einem Wiesbadener Node")
 1.4 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Aufruf von mz-Info auf mz-client](#rt_mz_cl_mzinfo "Aufruf von http://10.207.0.37/infopage von einem client hinter einem Mainzer Node")
-1.5 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter Community Routing](#rt_wi_mz"Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
-1.6 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter Community Routing](#rt_ic"Aufruf der Hamburger infopage auf wi-Clients und mz-Clients")
-3.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten alle fastd eines Gates und failover der Nodes/Clients") 
+1.5 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-Community Routing](#rt_wi_mz "Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
+1.6 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 1](#rt_ic "Aufruf der Hamburger infopage auf wi-Clients und mz-Clients")
+1.7 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#rt_ic_serv "Aufruf **Dienst** von wi-Clients und mz-Clients")
+2.1 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#dn_mzwi "interne Namensauflösung")
+2.2 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#dn_ic "Inter-City-Namensauflösung")
+3.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten aller fastd eines Gates und failover der Nodes/Clients") 
 
 ## Testfälle
 
 1. Routing-Testfälle
 
   1. <a name="rt_wi_cl_tmpto"/> Anonymisierungsdienst: Aufruf von tmp.to auf wi-client
+    * **FIX-ME: Problem: es wird bereits hier auch die Namensauflösung extern getestet**
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
     * ab Milestone: [Test Gluon](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon")
@@ -27,6 +31,7 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
       * Methode: Beobachtung auf Clients.
 
   2. <a name="rt_mz_cl_tmpto"/> Anonymisierungsdienst: Aufruf von tmp.to auf mz-client
+    * **FIX-ME: Problem: es wird bereits hier auch die Namensauflösung extern getestet**
     * Kategorie: [routing](#cat_routing "routing")
     * Durchführung: manuell
     * ab Milestone: [Test Gluon](https://github.com/freifunk-mwu/technik-meta/milestones/Testphase%20f%C3%BCr%20Gluon "Testphase für Gluon")
@@ -79,7 +84,40 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
       * Methode: Beobachtung auf Clients.
     * Alternative: Infopage einer anderen Community nutzen.
 
+  7. <a name="rt_ic_serv"/> Inter-City Routing 2
+    * **FIXME: Dienst in einer anderen Community für diesen Test ausfindig machen**
+    * Kategorie: [routing](#cat_routing "routing")
+    * Durchführung: manuell
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: DNS-Testfälle bestenden; mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; **Dienst** prinzipiell erreichbar
+    * Ablauf: **Dienst** aufgerufen, vie DNS-Namen.
+    * Nachbedingung: Alle Aufrufe der URLs zeigen, dass die Clients auf **Dienst** zugreifen können.
+      * Methode: Beobachtung auf Clients.
+    * Alternative: anderen Dienst nutzen
+
 2. DNS-Testfälle
+
+  1. <a name="dn_mzwi"/> interne Namensauflösung
+    * Kategorie: [DNS](#cat_dns "DomainNameSystem")
+    * Durchführung: manuell
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; dort nslookup oder dig vorhanden
+    * Ablauf: gate23.ffmz.org und gate23.ffwi.org und resultierende v4- und v6-Adressen wieder rückwärts auflösen
+    * Nachbedingung: alle Auflösungen liefern aus beiden Netzen korrekte Ergebnisse
+      * Methode: Beobachtung auf Clients.
+
+  2. <a name="dn_ic"/> Inter-City-Namensauflösung
+    * **FIXME: Symbolischen Namen in einer anderen Community für diesen Test ausfindig machen**
+    * Kategorie: [DNS](#cat_dns "DomainNameSystem")
+    * Durchführung: manuell
+    * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; dort nslookup oder dig vorhanden
+    * Ablauf: **SymICNamen** und resultierende v4- und v6-Adressen wieder rückwärts auflösen
+    * Nachbedingung: alle Auflösungen liefern aus beiden Netzen korrekte Ergebnisse
+      * Methode: Beobachtung auf Clients.
 
 3. failover-Testfälle
 
@@ -94,6 +132,7 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
     * Nachbedingung: Alle Reserve-Clients konnten sich problemfrei am Netz anmelden - über ein noch funktionierendes Gate. Die vorher schon angemeldeten Clients erhalten nach spätestens 5 Minuten einen neuen Satz IP-Konfig per DHCP und können danach weiterarbeiten.
       * Methode: Beobachtung auf Clients (und Karte?).
 
+  2. ...
 
 
 # Ausfallszenarien
