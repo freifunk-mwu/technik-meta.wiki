@@ -11,8 +11,8 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
 1.5 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-Community Routing](#rt_wi_mz "Mainzer Clients pingen Wiesbadener Clients über IPv4 und IPv6 und vice versa.")
 1.6 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 1](#rt_ic "Aufruf der Hamburger infopage auf wi-Clients und mz-Clients")
 1.7 | [rt](#cat_routing "routing") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#rt_ic_serv "Aufruf **Dienst** von wi-Clients und mz-Clients")
-2.1 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#dn_mzwi "interne Namensauflösung")
-2.2 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Routing 2](#dn_ic "Inter-City-Namensauflösung")
+2.1 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [interne Namensauflösung](#dn_mzwi "interne Namensauflösung")
+2.2 | [dn](#cat_dns "DomainNameSystem") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Inter-City Namensauflösung](#dn_ic "Inter-City-Namensauflösung")
 3.1 | [fo](#cat_failover "failover") | [m](#mod_man "manuell") | [C](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta") | [Ausfall eines Gates](#fo_wm_ga_break "Abschalten aller fastd eines Gates und failover der Nodes/Clients") 
 
 ## Testfälle
@@ -102,20 +102,20 @@ Nr. | [K](#cat "Kategorie") | [D](#mod "Durchführung") | [M](https://github.com
     * Kategorie: [DNS](#cat_dns "DomainNameSystem")
     * Durchführung: manuell
     * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
-    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
+    * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainzer Netz
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; dort nslookup oder dig vorhanden
     * Ablauf: gate23.ffmz.org und gate23.ffwi.org und resultierende v4- und v6-Adressen wieder rückwärts auflösen
     * Nachbedingung: alle Auflösungen liefern aus beiden Netzen korrekte Ergebnisse
       * Methode: Beobachtung auf Clients.
 
-  2. <a name="dn_ic"/> Inter-City-Namensauflösung
-    * **FIXME: Symbolischen Namen in einer anderen Community für diesen Test ausfindig machen**
+  2. <a name="dn_ic"/> Inter-City Namensauflösung
     * Kategorie: [DNS](#cat_dns "DomainNameSystem")
     * Durchführung: manuell
     * ab Milestone: [Closed Beta](https://github.com/freifunk-mwu/technik-meta/milestones/Start%20Closed%20Beta "Start Closed Beta")
     * benötigt: alle Gates, je mindestens ebensoviele Nodes (Mainz und Wiesbaden) und Clients im Wiesbadener und Mainz Netz
     * Vorbedingungen: mindestens an jedem zu testenden Gate ist ein wi-Client und ein mz-Client angemeldet; Zugriff auf diese Clients; dort nslookup oder dig vorhanden
-    * Ablauf: **SymICNamen** und resultierende v4- und v6-Adressen wieder rückwärts auflösen
+    * Ablauf: DNS Namen und resultierende v4- und v6-Adressen wieder rückwärts auflösen (anderer übers ICVPN verbundene Communities)
+    * DNS-Namen: (http://hamburg.freifunk.net/wo-wird-gefunkt#Dienste Hamburg), (https://github.com/MetaMeute/ffhl-dns Lübeck)
     * Nachbedingung: alle Auflösungen liefern aus beiden Netzen korrekte Ergebnisse
       * Methode: Beobachtung auf Clients.
 
