@@ -88,10 +88,13 @@ Privater Server - Verantwortlich: Kokel
 
 Verwendungszweck:
 * Hidden Primary für öffentliche DNS Zonen:
+    * freifunk-mwu.de
     * freifunk-mainz.de
     * freifunk-wiesbaden.de
     * ffmz.org
     * ffwi.org
+    * mainz.freifunk.net
+    * wiesbaden.freifunk.net
 * Extern:
     * 176.9.211.141
         * Reverse-DNS: linse.freifunk-wiesbaden.de
