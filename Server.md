@@ -1,25 +1,8 @@
 #Server
 
-
 Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Servern betrieben:
 
 ##Freifunk Gateways
-
-### *Gate02* - Hartwurstsuppe
-Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
-
-Bestellt, bereit, noch nicht installiert.
-
-* Verwendungszweck:
-    * Standard Gluon Gate
-    * DNS Master für Freifunk interne DNS Zonen:
-        * ffmz.org
-        * ffwi.org
-* Hardware:
-    * Root-Server Eco XS
-    * 2x CPU 1.5 GHz AMD - 2GB Ram
-    * 100Mbit/s - ca. 5TB/Monat frei
-    * 2x 80GB
 
 ### *Gate??* - Popcorn
 Server vom CCCMZ e.V. für Wiesbaden - Verantwortlich: Roy Kabel (todo!)
@@ -52,13 +35,16 @@ Privater Server - Verantwortlich: Spky
     * 100Mbit/s - ca. 5TB/Monat frei
 
 ### *Gate07* - Spinat
-Privater Server - Verantwortlich: Ungenannter
+Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
 
 * Verwendungszweck:
     * Standard Gluon Gate
+    * DNS Master für Freifunk interne DNS Zonen:
+        * ffmz.org
+        * ffwi.org
 * Extern:
-    *
-    * ssh port 10001
+    * 89.238.67.196
+    * 2a00:1828:2000:182::2
 * Hostname:
     * [spinat.freifunk-wiesbaden.de](http://spinat.freifunk-wiesbaden.de/)
 * fastd:
@@ -67,8 +53,10 @@ Privater Server - Verantwortlich: Ungenannter
 * icvpn:
     * ic-mainz2.freifunk-mainz.de:10655
 * Hardware:
-    * KVM-Instanz zuhause bei Ungenannter
-    * 0.00001Mbit/s ;)
+    * Root-Server Eco XS
+    * 2x CPU 1.5 GHz AMD - 2GB Ram
+    * 100Mbit/s - ca. 5TB/Monat frei
+    * 2x 80GB
 
 ### *Gate23* - Lotuswurzel
 Privater Server - Verantwortlich: Kokel
