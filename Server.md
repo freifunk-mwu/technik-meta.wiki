@@ -64,9 +64,9 @@ Privater Server - Verantwortlich: Kokel
 * Verwendungszweck:
     * Standard Gluon Gate
 * Extern:
-    * 176.9.204.70
+    * 144.76.209.100
         * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
-    * 2a01:4f8:150:8570::2
+    * 2a01:4f8:192:520::b4dc:4b1e
         * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
 * Hostname:
     * [lotuswurzel.freifunk-wiesbaden.de](http://lotuswurzel.freifunk-wiesbaden.de/)
@@ -76,9 +76,9 @@ Privater Server - Verantwortlich: Kokel
 * icvpn:
     * ic-wiesbaden1.freifunk-wiesbaden.de:10655 
 * Hardware:
-    * KVM-Instanz auf VM auf EX4 (Hetzner) in Nürnberg
-    * 2x CPU - 1GB Ram
-    * 1000Mbit/s - 20TB ausgehender Traffic/Monat
+    * KVM-Instanz auf VM auf ST34 (Hetzner) in Nürnberg
+    * 4x CPU - 2GB Ram
+    * 1000Mbit/s - 10TB ausgehender Traffic/Monat
       * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
 ##Weitere Server
