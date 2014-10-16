@@ -23,7 +23,7 @@ Privater Server - Verantwortlich: Spky
     * ns3095578.ip-94-23-58.eu
     * ssh port 23
 * Hostname:
-    * [hinterschinken.freifunk-wiesbaden.de](http://hinterschinken.freifunk-wiesbaden.de/)
+    * hinterschinken.freifunk-mwu.de
 * fastd:
     * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
     * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
@@ -46,7 +46,7 @@ Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
     * 89.238.67.196
     * 2a00:1828:2000:182::2
 * Hostname:
-    * [spinat.freifunk-wiesbaden.de](http://spinat.freifunk-wiesbaden.de/)
+    * spinat.freifunk-mwu.de
 * fastd:
     * 10.37.0.7 - fd37:b4dc:4b1e::a25:7 port 10037
     * 10.56.0.7 - fd56:b4dc:4b1e::a38:7 port 10056
@@ -65,11 +65,11 @@ Privater Server - Verantwortlich: Kokel
     * Standard Gluon Gate
 * Extern:
     * 144.76.209.100
-        * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
+        * Reverse-DNS: lotuswurzel.freifunk-mwu.de
     * 2a01:4f8:192:520::b4dc:4b1e
-        * Reverse-DNS: lotuswurzel.freifunk-wiesbaden.de
+        * Reverse-DNS: lotuswurzel.freifunk-mwu.de
 * Hostname:
-    * [lotuswurzel.freifunk-wiesbaden.de](http://lotuswurzel.freifunk-wiesbaden.de/)
+    * lotuswurzel.freifunk-mwu.de
 * fastd:
     * 10.37.0.23 - fd37:b4dc:4b1e::a25:17 port 10037
     * 10.56.0.23 - fd56:b4dc:4b1e::a38:17 port 10056
@@ -97,11 +97,11 @@ Verwendungszweck:
     * wiesbaden.freifunk.net
 * Extern:
     * 176.9.211.141
-        * Reverse-DNS: linse.freifunk-wiesbaden.de
+        * Reverse-DNS: linse.freifunk-mwu.de
     * 2a01:4f8:150:8541::b4dc:4b1e
-        * Reverse-DNS: linse.freifunk-wiesbaden.de
+        * Reverse-DNS: linse.freifunk-mwu.de
 * Hostname:
-    * linse.freifunk-wiesbaden.de
+    * linse.freifunk-mwu.de
 
 ### Pudding
 Privater Server - Verantwortlich: Spky (& Maesto)
