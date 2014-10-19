@@ -19,9 +19,10 @@ Privater Server - Verantwortlich: Spky
     * Standard Gluon Gate
 * Extern:
     * 94.23.58.68
+        * Reverse-DNS: hinterschinken.freifunk-mwu.de
     * 2001:41d0:2:3b44::1
+        * Reverse-DNS: hinterschinken.freifunk-mwu.de
     * ns3095578.ip-94-23-58.eu
-    * ssh port 23
 * Hostname:
     * hinterschinken.freifunk-mwu.de
 * fastd:
