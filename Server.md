@@ -34,9 +34,10 @@ Privater Server - Verantwortlich: Spky
     * Intel x86 Atom in Roubaix (Frankreich)
     * 2x CPU 1.8 GHz - 2GB Ram
     * 100Mbit/s - ca. 5TB/Monat frei
+    * 1x 1TB
 
 ### *Gate07* - Spinat
-Server vom Freifunk Mainz e.V. - Verantwortlich: Roy Kabel (todo!)
+Server vom Freifunk Mainz e.V. - Verantwortlich: Knirps
 
 * Verwendungszweck:
     * Standard Gluon Gate

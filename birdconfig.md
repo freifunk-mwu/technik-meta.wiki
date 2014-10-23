@@ -1,7 +1,6 @@
-# Temporäre Seite zum gemeinsamen Entwickeln
-**wird später (wenn fertig) in die config-Seiten verlegt**
+# birdconfig
 
-Start mit der Hamburger config (http://wiki.freifunk.net/Freifunk_Hamburg/Gateway#bird6_routing_daemon) und langsames Anpassen an unsere Situation
+Start mit der [Hamburger config](http://wiki.freifunk.net/Freifunk_Hamburg/Gateway#bird6_routing_daemon) und langsames Anpassen an unsere Situation
 
 ## bird IPv4:
 
