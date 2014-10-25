@@ -4,14 +4,6 @@ Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Servern betrieben
 
 ##Freifunk Gateways
 
-### *Gate??* - Popcorn
-Server vom CCCMZ e.V. für Wiesbaden - Verantwortlich: Roy Kabel (todo!)
-
-Geplant, beantragt.
-
-* Verwendungszweck:
-    * Standard Gluon Gate
-
 ### *Gate05* - Hinterschinken
 Privater Server - Verantwortlich: Spky
 
