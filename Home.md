@@ -16,6 +16,6 @@ Lesen kann man diese unter [gluon-gateway-doku.readthedocs.org](http://gluon-gat
 
 In Entwicklung:
 
-* [bird - Konfiguration](birdconfig)
+* <strike>bird - Konfiguration</strike> - fertig und [verlegt](http://gluon-gateway-doku.readthedocs.org/de/latest/configuration/daemons/bird.html)
 
 *werden später (wenn fertig) in die Dokumentation verlegt*
