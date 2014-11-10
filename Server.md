@@ -90,9 +90,9 @@ Verwendungszweck:
     * mainz.freifunk.net
     * wiesbaden.freifunk.net
 * Extern:
-    * 176.9.211.141
+    * 144.76.209.101
         * Reverse-DNS: linse.freifunk-mwu.de
-    * 2a01:4f8:150:8541::b4dc:4b1e
+    * 2a01:4f8:192:521::b4dc:4b1e
         * Reverse-DNS: linse.freifunk-mwu.de
 * Hostname:
     * linse.freifunk-mwu.de
