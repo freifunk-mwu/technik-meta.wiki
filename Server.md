@@ -80,7 +80,7 @@ Privater Server - Verantwortlich: Kokel
 ### Aubergine
 Privater Server - Verantwortlich: Kokel
 
-Verwendungszweck:
+* Verwendungszweck:
     * E-Mail Server
       * Weiterleitungen für:
         * freifunk-mwu.de
@@ -88,12 +88,12 @@ Verwendungszweck:
     * Freifunk Knotenkarte
     * Firmware Mirror
     * A.L.F.R.E.D Master
-Extern:
+* Extern:
     * 144.76.209.103
       * Reverse-DNS: aubergine.freifunk-mwu.de
     * 2a01:4f8:192:523::b4dc:4b1e
       * Reverse-DNS: aubergine.freifunk-mwu.de
-Intern:
+* Intern:
     * 10.37.1.3 - fd37:b4dc:4b1e::a25:103
     * 10.56.1.3 - fd56:b4dc:4b1e::a38:103
 
