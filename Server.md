@@ -85,9 +85,6 @@ Privater Server - Verantwortlich: Kokel
       * Weiterleitungen für:
         * freifunk-mwu.de
       * Relay für Freifunk Server
-    * Freifunk Knotenkarte
-    * Firmware Mirror
-    * A.L.F.R.E.D Master
 * Extern:
     * 144.76.209.103
       * Reverse-DNS: aubergine.freifunk-mwu.de
@@ -107,8 +104,8 @@ Verwendungszweck:
     * freifunk-wiesbaden.de
     * ffmz.org
     * ffwi.org
-    * mainz.freifunk.net
-    * wiesbaden.freifunk.net
+    * mainz.freifunk.net (delegiert von freifunk.net)
+    * wiesbaden.freifunk.net (delegiert von freifunk.net)
 * Extern:
     * 144.76.209.101
         * Reverse-DNS: linse.freifunk-mwu.de
@@ -116,6 +113,18 @@ Verwendungszweck:
         * Reverse-DNS: linse.freifunk-mwu.de
 * Hostname:
     * linse.freifunk-mwu.de
+
+### *ServiceXXX* - Mettigel
+Privater Server - Verantwortlich: Sebastian
+
+* Verwendungszweck:
+    * Freifunk Knotenkarte
+    * Firmware Mirror
+    * A.L.F.R.E.D Master
+* Extern:
+* Intern:
+    * 10.37.1.1 - fd37:b4dc:4b1e::a25:101
+    * 10.56.1.1 - fd56:b4dc:4b1e::a38:101
 
 ### Pudding
 Privater Server - Verantwortlich: Spky (& Maesto)
@@ -140,6 +149,3 @@ Momentan das Haupt Gateway für Mainz.
 * Hardware:
     * KVM-Instanz auf VM auf ?? (Hetzner) in ?
     * 6x CPU 2.6 Ghz - 1.5 GB Ram
-
-### *Gate??* - Mettigel
-Privater Server - Verantwortlich: Sebastian
