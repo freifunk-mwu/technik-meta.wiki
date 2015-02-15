@@ -75,6 +75,26 @@ Privater Server - Verantwortlich: Kokel
     * 1000Mbit/s - 10TB ausgehender Traffic/Monat
       * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
+### *Gate42* - Parmesan
+Privater Server - Verantwortlich: Knirps
+
+* Verwendungszweck:
+    * Gluon Gate
+    * direkter WLAN Link ins FF-Netz (Holzturm)
+* Extern:
+    * keine public IP
+* Hostname:
+    * keinen public dns namen
+* fastd:
+    * 10.37.0.42 - fd37:b4dc:4b1e::a25:a2 port 10037
+    * 10.56.0.42 - fd56:b4dc:4b1e::a38:a2 port 10056
+* icvpn:
+    * kein icvpn
+* Hardware:
+    * Eigene Hardware im Master Gebäude Mainz
+    * Intel Atom N2800 1,86 GHz - 2x Kerne + HT - 4GB Ram
+    * 1Gbit/s - unlimitierter Traffic
+
 ##Weitere Server
 
 ### Aubergine
