@@ -114,6 +114,10 @@ Privater Server - Verantwortlich: Kokel
           * nodes.ffwi.org
         * 10.56.0.0/16
         * fd56::b4dc:4b1e::/64
+    * Web Server
+      * ffmap-d3
+      * meshviewer
+      * interne Portale
 * Extern:
     * 144.76.209.103
       * Reverse-DNS: aubergine.freifunk-mwu.de
