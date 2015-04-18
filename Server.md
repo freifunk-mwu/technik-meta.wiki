@@ -33,9 +33,6 @@ Server vom Freifunk Mainz e.V. - Verantwortlich: Knirps
 
 * Verwendungszweck:
     * Standard Gluon Gate
-    * DNS Master für Freifunk interne DNS Zonen:
-        * ffmz.org
-        * ffwi.org
 * Extern:
     * 89.238.67.196
     * 2a00:1828:2000:182::2
@@ -105,6 +102,18 @@ Privater Server - Verantwortlich: Kokel
       * Weiterleitungen für:
         * freifunk-mwu.de
       * Relay für Freifunk Server
+    * DNS Master (Hidden-Primary) für Freifunk interne DNS Zonen:
+        * ffmz.org
+          * bb.ffmz.org
+          * user.ffmz.org
+          * nodes.ffmz.org
+        * 10.37.0.0/16
+        * fd37::b4dc:4b1e::/64
+        * ffwi.org
+          * user.ffwi.org
+          * nodes.ffwi.org
+        * 10.56.0.0/16
+        * fd56::b4dc:4b1e::/64
 * Extern:
     * 144.76.209.103
       * Reverse-DNS: aubergine.freifunk-mwu.de
