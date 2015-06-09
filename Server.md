@@ -165,7 +165,7 @@ Privater Server - Verantwortlich: Spky (& Maesto)
 Verwendungszweck: Build-Server
 
 * Extern:
-    * morgo.igeh.me
+    * web.igeh.me
     * ssh port 2323
     * mosh ports von 2222 bis 2225
 
