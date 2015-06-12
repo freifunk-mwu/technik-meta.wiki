@@ -69,7 +69,7 @@ Privater Server - Verantwortlich: Kokel
 * Hardware:
     * KVM-Instanz auf VM auf ST34 (Hetzner) in Nürnberg
     * 4x CPU - 2GB Ram
-    * 1000Mbit/s - 10TB ausgehender Traffic/Monat
+    * 1000Mbit/s - 20TB ausgehender Traffic/Monat
       * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
 ### *Gate42* - Parmesan
