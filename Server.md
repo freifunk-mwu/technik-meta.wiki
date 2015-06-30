@@ -4,30 +4,6 @@ Freifunk in Mainz, Wiesbaden & Umgebung wird auf verschiedenen Servern betrieben
 
 ##Freifunk Gateways
 
-### *Gate05* - Hinterschinken
-Privater Server - Verantwortlich: Spky
-
-* Verwendungszweck:
-    * Standard Gluon Gate
-* Extern:
-    * 94.23.58.68
-        * Reverse-DNS: hinterschinken.freifunk-mwu.de
-    * 2001:41d0:2:3b44::1
-        * Reverse-DNS: hinterschinken.freifunk-mwu.de
-    * ns3095578.ip-94-23-58.eu
-* Hostname:
-    * hinterschinken.freifunk-mwu.de
-* fastd:
-    * 10.37.0.5 - fd37:b4dc:4b1e::a25:5 port 10037
-    * 10.56.0.5 - fd56:b4dc:4b1e::a38:5 port 10056
-* icvpn:
-    * ic-mainz1.freifunk-mainz.de:10655 
-* Hardware:
-    * Intel x86 Atom in Roubaix (Frankreich)
-    * 2x CPU 1.8 GHz - 2GB Ram
-    * 100Mbit/s - ca. 5TB/Monat frei
-    * 1x 1TB
-
 ### *Gate07* - Spinat
 Server vom Freifunk Mainz e.V. - Verantwortlich: Knirps
 
