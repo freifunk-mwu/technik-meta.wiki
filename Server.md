@@ -48,6 +48,30 @@ Privater Server - Verantwortlich: Kokel
     * 1000Mbit/s - 20TB ausgehender Traffic/Monat
       * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
+### *Gate231* - wasserfloh
+Privater Server - Verantwortlich: prisma
+
+* Verwendungszweck:
+    * Standard Gluon Gate
+* Extern:
+    * 144.76.0.27 (nur via port forwarding erreichbar)
+        * Reverse-DNS: mail.oimel.net
+    * 2a01:4f8:192:520::b4dc:4b1e
+        * Reverse-DNS: 
+* Hostname:
+    * wasserfloh.freifunk-mwu.de
+* fastd:
+    * 10.37.0.36 - fd37:b4dc:4b1e::a25:e7 port 10037
+    * 10.56.0.36 - fd56:b4dc:4b1e::a38:e7 port 10056
+* icvpn:
+    * ic-mainz1.freifunk-mainz.de:10655 
+* Hardware:
+    * KVM-Instanz auf VM auf EX40 (Hetzner) in Falkenstein (rz19)
+    * 2x CPU - 2GB Ram
+    * 1000Mbit/s - 20TB ausgehender Traffic/Monat
+      * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
+
+
 ### *Gate42* - Parmesan
 Privater Server - Verantwortlich: Knirps
 
