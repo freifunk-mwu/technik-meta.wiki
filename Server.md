@@ -123,18 +123,6 @@ Verwendungszweck:
 * Hostname:
     * linse.freifunk-mwu.de
 
-### *ServiceXXX* - Mettigel
-Privater Server - Verantwortlich: Sebastian
-
-* Verwendungszweck:
-    * Freifunk Knotenkarte
-    * Firmware Mirror
-    * A.L.F.R.E.D Master
-* Extern:
-* Intern:
-    * 10.37.1.1 - fd37:b4dc:4b1e::a25:101
-    * 10.56.1.1 - fd56:b4dc:4b1e::a38:101
-
 ### Pudding
 Privater Server - Verantwortlich: Spky (& Maesto)
 
@@ -145,6 +133,25 @@ Verwendungszweck: Build-Server
     * ssh port 2323
     * mosh ports von 2222 bis 2225
 
+### Brokkoli
+Privater Server - Verantwortlich: Kokel
+
+* Verwendungszweck:
+    * Monitoring (Check_MK - OMD)
+* Extern:
+    * brokkoli.freifunk-mwu.de
+* Intern:
+    * brokkoli.user.ffwi.org
+    * 10.56.4.101 - fd56:b4dc:4b1e:0:5054:ff:fe57:5dea 
+
+### *ServiceXXX* - Mettigel
+Privater Server - Verantwortlich: Sebastian
+
+* Verwendungszweck:
+* Extern:
+* Intern:
+    * 10.37.1.1 - fd37:b4dc:4b1e::a25:101
+    * 10.56.1.1 - fd56:b4dc:4b1e::a38:101
 
 ##Legacy Gateways
 
