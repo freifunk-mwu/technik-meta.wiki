@@ -68,8 +68,8 @@ Privater Server - Verantwortlich: prisma
 * Hardware:
     * KVM-Instanz auf VM auf EX40 (Hetzner) in Falkenstein (rz19)
     * 2x CPU - 2GB Ram
-    * 1000Mbit/s - 20TB ausgehender Traffic/Monat
-      * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
+    * 1000Mbit/s - 30TB ausgehender Traffic/Monat
+    * Bei Überschreitung Reduzierung von 1GBit/s auf 10MBit/s
 
 
 ### *Gate42* - Parmesan
@@ -169,13 +169,18 @@ Privater Server - Verantwortlich: Kokel
     * 10.56.4.101 - fd56:b4dc:4b1e:0:5054:ff:fe57:5dea 
 
 ### *ServiceXXX* - Mettigel
-Privater Server - Verantwortlich: Sebastian
+Privater vServer - Verantwortlich: prisma
 
-* Verwendungszweck:
-* Extern:
-* Intern:
+* Verwendungszweck: Webdevelopment ? Noch frei Ressourcen
+* Extern:5.45.106.31
+* Intern: (bis jetzt nicht im Batman)
     * 10.37.1.1 - fd37:b4dc:4b1e::a25:101
     * 10.56.1.1 - fd56:b4dc:4b1e::a38:101
+
+* Hardware:
+    * KVM-Instanz auf netcup Server
+    * 1x CPU (E5645) - 1GB Ram
+    * Traffic flatrate
 
 ##Legacy Gateways
 
